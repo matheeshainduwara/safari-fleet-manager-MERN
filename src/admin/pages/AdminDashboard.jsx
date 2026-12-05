@@ -16,6 +16,7 @@ const statusColors = {
 export default function AdminDashboard() {
   const [galleryCount, setGalleryCount] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [selectedDateFilter, setSelectedDateFilter] = useState('All');
 
   useEffect(() => {
     let isMounted = true;
@@ -86,8 +87,25 @@ export default function AdminDashboard() {
 
       {/* Recent bookings table */}
       <div className="bg-[#0f1712] border border-white/5 rounded-2xl overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
-          <h2 className="text-sm font-semibold text-white">Recent Bookings</h2>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between px-6 py-4 border-b border-white/5 gap-3">
+          <div className="flex items-center gap-4 flex-wrap">
+            <h2 className="text-sm font-semibold text-white">Recent Bookings</h2>
+            {/* Date filter dropdown */}
+            <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-lg px-2.5 py-1">
+              <span className="text-[11px] text-neutral-400">📅 Date:</span>
+              <select
+                id="dashboard-date-filter"
+                value={selectedDateFilter}
+                onChange={(e) => setSelectedDateFilter(e.target.value)}
+                className="bg-transparent text-[11px] font-semibold text-emerald-400 outline-none cursor-pointer pr-1"
+              >
+                <option value="All" className="bg-[#0f1712] text-white">All Dates</option>
+                {Array.from(new Set(recentBookings.map((b) => b.date))).sort().map((d) => (
+                  <option key={d} value={d} className="bg-[#0f1712] text-white">{d}</option>
+                ))}
+              </select>
+            </div>
+          </div>
           <a href="/admin/bookings" className="text-xs text-emerald-400 hover:text-emerald-300 transition-colors font-medium">View all →</a>
         </div>
         <div className="overflow-x-auto">
@@ -100,19 +118,21 @@ export default function AdminDashboard() {
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
-              {recentBookings.map((b) => (
-                <tr key={b.name} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="px-6 py-4 font-medium text-white">{b.name}</td>
-                  <td className="px-6 py-4 text-neutral-400">{b.package}</td>
-                  <td className="px-6 py-4 text-neutral-400">{b.date}</td>
-                  <td className="px-6 py-4 text-neutral-400">{b.guests}</td>
-                  <td className="px-6 py-4">
-                    <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${statusColors[b.status]}`}>
-                      {b.status}
-                    </span>
-                  </td>
-                </tr>
-              ))}
+              {recentBookings
+                .filter((b) => selectedDateFilter === 'All' || b.date === selectedDateFilter)
+                .map((b) => (
+                  <tr key={b.name} className="hover:bg-white/[0.02] transition-colors">
+                    <td className="px-6 py-4 font-medium text-white">{b.name}</td>
+                    <td className="px-6 py-4 text-neutral-400">{b.package}</td>
+                    <td className="px-6 py-4 text-neutral-400">{b.date}</td>
+                    <td className="px-6 py-4 text-neutral-400">{b.guests}</td>
+                    <td className="px-6 py-4">
+                      <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${statusColors[b.status]}`}>
+                        {b.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
             </tbody>
           </table>
         </div>

@@ -106,19 +106,19 @@ export default function Hero() {
     >
       {/* Background Ambient Depth Glows */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Soft atmospheric depth glow behind typography on the left */}
+        {/* Left-to-right accent color gradient fade out */}
         <div
           className="absolute inset-0 transition-opacity duration-700"
           style={{
             background: isDark
-              ? 'radial-gradient(circle 540px at 18% 45%, rgba(16, 185, 129, 0.16) 0%, rgba(5, 150, 105, 0.05) 50%, transparent 75%), radial-gradient(ellipse 65% 35% at 55% 100%, rgba(16, 185, 129, 0.15) 0%, transparent 70%)'
-              : 'radial-gradient(circle 540px at 18% 45%, rgba(16, 185, 129, 0.11) 0%, rgba(52, 211, 153, 0.04) 50%, transparent 75%), radial-gradient(ellipse 65% 35% at 55% 100%, rgba(16, 185, 129, 0.09) 0%, transparent 70%)',
+              ? 'linear-gradient(to right, rgba(6, 78, 59, 0.52) 0%, rgba(16, 185, 129, 0.28) 22%, rgba(5, 150, 105, 0.14) 45%, rgba(16, 185, 129, 0.05) 68%, transparent 88%)'
+              : 'linear-gradient(to right, rgba(16, 185, 129, 0.24) 0%, rgba(52, 211, 153, 0.16) 22%, rgba(16, 185, 129, 0.08) 45%, rgba(52, 211, 153, 0.03) 68%, transparent 88%)',
           }}
         />
 
         {/* Soft breathing accent pulse anchored to the left content zone */}
         <div
-          className={`absolute top-1/2 left-[12%] -translate-y-1/2 w-[460px] h-[460px] rounded-full blur-[130px] pointer-events-none transition-all duration-700 ${
+          className={`absolute top-1/2 left-[6%] -translate-y-1/2 w-[460px] h-[460px] rounded-full blur-[130px] pointer-events-none transition-all duration-700 ${
             isDark ? 'bg-emerald-500/15' : 'bg-emerald-400/10'
           }`}
           style={{
@@ -126,7 +126,7 @@ export default function Hero() {
           }}
         />
 
-        {/* Tactile dot grid texture overlay for depth (feathered to left side) */}
+        {/* Tactile dot grid texture overlay fading left to right */}
         <div
           className={`absolute inset-0 transition-opacity duration-500 ${
             isDark ? 'opacity-[0.05]' : 'opacity-[0.04]'
@@ -136,8 +136,8 @@ export default function Hero() {
               ? 'radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px)'
               : 'radial-gradient(rgba(13,43,13,0.8) 1px, transparent 1px)',
             backgroundSize: '24px 24px',
-            maskImage: 'radial-gradient(ellipse 65% 70% at 20% 45%, black 20%, transparent 75%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 65% 70% at 20% 45%, black 20%, transparent 75%)',
+            maskImage: 'linear-gradient(to right, black 0%, rgba(0,0,0,0.6) 30%, transparent 70%)',
+            WebkitMaskImage: 'linear-gradient(to right, black 0%, rgba(0,0,0,0.6) 30%, transparent 70%)',
           }}
         />
       </div>
@@ -170,43 +170,23 @@ export default function Hero() {
 
         {/* ── Modern Seamless Optical Dissolve Overlays ── */}
 
-        {/* 1. Desktop Left Edge: Clean, modern roll-off with subtle emerald bridge */}
+        {/* 1. Desktop Left-to-Right Accent Dissolve: Smoothly fades accent gradient across image edge */}
         <div
           className="absolute inset-0 z-10 pointer-events-none hidden lg:block transition-all duration-500"
           style={{
             background: isDark
-              ? 'linear-gradient(to right, #0a0f0d 0%, #0a0f0d 16%, rgba(10,15,13,0.92) 24%, rgba(6,46,32,0.40) 34%, rgba(16,185,129,0.08) 44%, transparent 54%)'
-              : 'linear-gradient(to right, #f0faf2 0%, #f0faf2 16%, rgba(240,250,242,0.92) 24%, rgba(209,250,229,0.45) 34%, rgba(16,185,129,0.08) 44%, transparent 54%)',
+              ? 'linear-gradient(to right, transparent 0%, rgba(6, 78, 59, 0.22) 26%, rgba(16, 185, 129, 0.10) 46%, rgba(16, 185, 129, 0.03) 66%, transparent 82%)'
+              : 'linear-gradient(to right, transparent 0%, rgba(209, 250, 229, 0.28) 26%, rgba(16, 185, 129, 0.08) 46%, rgba(52, 211, 153, 0.02) 66%, transparent 82%)',
           }}
         />
 
-        {/* 2. Bottom Edge: Melts smoothly into section bottom and About section with accent underglow */}
-        <div
-          className="absolute inset-0 z-10 pointer-events-none transition-all duration-500"
-          style={{
-            background: isDark
-              ? 'linear-gradient(to top, #0a0f0d 0%, rgba(10,15,13,0.95) 5%, rgba(6,78,59,0.32) 14%, rgba(16,185,129,0.10) 22%, transparent 34%)'
-              : 'linear-gradient(to top, #f0faf2 0%, rgba(240,250,242,0.95) 5%, rgba(16,185,129,0.16) 14%, rgba(52,211,153,0.06) 22%, transparent 34%)',
-          }}
-        />
-
-        {/* 3. Top Edge: Soft melt under navbar */}
-        <div
-          className="absolute inset-0 z-10 pointer-events-none transition-all duration-500"
-          style={{
-            background: isDark
-              ? 'linear-gradient(to bottom, #0a0f0d 0%, rgba(10,15,13,0.65) 5%, transparent 16%)'
-              : 'linear-gradient(to bottom, #f0faf2 0%, rgba(240,250,242,0.70) 5%, transparent 16%)',
-          }}
-        />
-
-        {/* 4. Mobile: Atmospheric wash keeping typography crystal clear */}
+        {/* 2. Mobile: Neutral atmospheric wash keeping typography crystal clear */}
         <div
           className="absolute inset-0 z-10 pointer-events-none lg:hidden transition-all duration-500"
           style={{
             background: isDark
-              ? 'linear-gradient(to bottom, rgba(10,15,13,0.95) 0%, rgba(10,15,13,0.74) 38%, rgba(6,78,59,0.30) 68%, #0a0f0d 100%)'
-              : 'linear-gradient(to bottom, rgba(240,250,242,0.96) 0%, rgba(240,250,242,0.76) 38%, rgba(16,185,129,0.15) 68%, #f0faf2 100%)',
+              ? 'linear-gradient(to bottom, rgba(10,15,13,0.95) 0%, rgba(10,15,13,0.74) 38%, rgba(10,15,13,0.35) 68%, #0a0f0d 100%)'
+              : 'linear-gradient(to bottom, rgba(240,250,242,0.96) 0%, rgba(240,250,242,0.76) 38%, rgba(240,250,242,0.35) 68%, #f0faf2 100%)',
           }}
         />
       </div>

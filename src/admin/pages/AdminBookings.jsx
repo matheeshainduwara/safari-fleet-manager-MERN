@@ -16,6 +16,7 @@ const STATUS_COLORS = {
 export default function AdminBookings() {
   const [bookings, setBookings] = useState(defaultBookings);
   const [filter, setFilter] = useState('All');
+  const [selectedDate, setSelectedDate] = useState('All');
   const [selectedBooking, setSelectedBooking] = useState(null);
 
   useEffect(() => {
@@ -60,29 +61,65 @@ export default function AdminBookings() {
     }
   };
 
-  const filteredBookings = filter === 'All' ? bookings : bookings.filter((b) => b.status === filter);
+  // Extract all unique dates from bookings for date dropdown selection
+  const availableDates = Array.from(
+    new Set(bookings.map((b) => b.date).filter(Boolean))
+  ).sort();
+
+  const filteredBookings = bookings.filter((b) => {
+    const matchesStatus = filter === 'All' || b.status === filter;
+    const matchesDate = selectedDate === 'All' || b.date === selectedDate;
+    return matchesStatus && matchesDate;
+  });
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-white tracking-tight">Safari Jeep Bookings</h1>
-          <p className="text-sm text-neutral-500 mt-1">{bookings.length} reservations recorded</p>
+          <p className="text-sm text-neutral-500 mt-1">
+            {filteredBookings.length} of {bookings.length} reservations recorded
+          </p>
         </div>
-        <div className="flex gap-2 flex-wrap">
-          {['All', 'Confirmed', 'Pending', 'Cancelled'].map((s) => (
-            <button
-              key={s}
-              onClick={() => setFilter(s)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
-                filter === s
-                  ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/20'
-                  : 'bg-white/5 text-neutral-400 border-white/5 hover:bg-white/10 hover:text-white'
-              }`}
+
+        {/* Filters: Dropdown to select date + Status buttons */}
+        <div className="flex flex-wrap items-center gap-3">
+          {/* Date Selection Dropdown */}
+          <div className="flex items-center gap-2 bg-[#0e1612] border border-white/10 rounded-xl px-3 py-1.5 shadow-sm">
+            <span className="text-xs text-neutral-400 font-medium whitespace-nowrap">📅 Safari Date:</span>
+            <select
+              id="admin-date-dropdown"
+              value={selectedDate}
+              onChange={(e) => setSelectedDate(e.target.value)}
+              className="bg-transparent text-xs font-semibold text-emerald-400 outline-none cursor-pointer pr-2"
             >
-              {s}
-            </button>
-          ))}
+              <option value="All" className="bg-[#0e1612] text-white">
+                All Dates ({bookings.length})
+              </option>
+              {availableDates.map((date) => (
+                <option key={date} value={date} className="bg-[#0e1612] text-white">
+                  {date} ({bookings.filter((b) => b.date === date).length} bookings)
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Status buttons */}
+          <div className="flex gap-1.5 flex-wrap">
+            {['All', 'Confirmed', 'Pending', 'Cancelled'].map((s) => (
+              <button
+                key={s}
+                onClick={() => setFilter(s)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
+                  filter === s
+                    ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/20'
+                    : 'bg-white/5 text-neutral-400 border-white/5 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

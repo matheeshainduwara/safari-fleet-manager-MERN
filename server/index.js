@@ -1,4 +1,8 @@
-require('dotenv').config();
+const path = require('path');
+// Ensure .env is always loaded from server directory or root regardless of cwd
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
+
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -13,8 +17,6 @@ cloudinary.config({
   api_key: process.env.CLOUDINARY_API_KEY,
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
-
-const path = require('path');
 
 // ─── Middleware ───────────────────────────────────────────────────────────────
 const allowedOrigins = [
@@ -53,17 +55,28 @@ app.use('/api/auth', require('./routes/auth'));
 
 // Root & Health check
 app.get('/', (req, res) => res.json({ status: 'ok', message: 'Safari Portal API is running 🚀', endpoints: ['/api/gallery', '/api/bookings', '/api/packages', '/api/messages', '/api/auth', '/api/health'] }));
-app.get('/api/health', (req, res) => res.json({ status: 'ok', message: 'Safari Portal API running' }));
+app.get('/api/health', (req, res) => res.json({
+  status: 'ok',
+  message: 'Safari Portal API running',
+  mongoStatus: mongoose.connection.readyState === 1 ? 'connected' : 'connecting_or_disconnected'
+}));
 
+// Start the Express server
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on http://localhost:${PORT}`);
+});
 
 // ─── MongoDB Connection ───────────────────────────────────────────────────────
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => {
-    console.log('✅ Connected to MongoDB Atlas');
-    app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));
-  })
-  .catch((err) => {
-    console.error('❌ MongoDB connection failed:', err.message);
-    process.exit(1);
-  });
+if (!process.env.MONGODB_URI) {
+  console.warn('⚠️  MONGODB_URI is not defined in .env. API will run in fallback offline mode.');
+} else {
+  mongoose.connect(process.env.MONGODB_URI)
+    .then(() => {
+      console.log('✅ Connected to MongoDB Atlas');
+    })
+    .catch((err) => {
+      console.error('❌ MongoDB connection failed:', err.message);
+      console.error('👉 TIP: Ensure your IP is whitelisted in MongoDB Atlas -> Network Access (set 0.0.0.0/0 to allow from anywhere).');
+    });
+}
 

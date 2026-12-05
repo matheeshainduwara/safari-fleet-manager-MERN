@@ -169,7 +169,7 @@ export default function Contact() {
         {/* Map */}
         <div className="mt-16 reveal px-4 sm:px-0">
           <div className={`backdrop-blur-md rounded-[2.5rem] overflow-hidden p-8 sm:p-12 relative flex flex-col items-center justify-center text-center shadow-2xl ${isDark ? 'bg-white/5 border border-white/10' : 'bg-white/85 border border-emerald-300/30'}`}>
-            <div className="absolute inset-0 bg-[url('/images/hero_bg.jpg')] bg-cover bg-center opacity-10 mix-blend-luminosity" />
+            <div className="absolute inset-0 bg-[url('/images/about.webp')] bg-cover bg-center opacity-10 mix-blend-luminosity" />
             <div className={`absolute inset-0 bg-gradient-to-t via-transparent ${isDark ? 'from-[#0a0f0d] to-[#0a0f0d]/50' : 'from-[#f0faf0]/80 to-[#f0faf0]/50'}`} />
             
             <div className="relative z-10">
