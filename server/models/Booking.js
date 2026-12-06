@@ -9,9 +9,10 @@ const BookingSchema = new mongoose.Schema({
   timeSlot: { type: String, default: '' },
   date:     { type: String, required: true },
   guests:   { type: Number, required: true, min: 1 },
-  hotel:    { type: String, default: '' },
-  message:  { type: String, default: '' },
-  status:   { type: String, enum: ['Pending', 'Confirmed', 'Cancelled'], default: 'Pending' },
+  hotel:       { type: String, default: '' },
+  message:     { type: String, default: '' },
+  totalAmount: { type: Number, default: 0 },
+  status:      { type: String, enum: ['Pending', 'Confirmed', 'Cancelled'], default: 'Pending' },
 }, { timestamps: true });
 
 module.exports = mongoose.model('Booking', BookingSchema);

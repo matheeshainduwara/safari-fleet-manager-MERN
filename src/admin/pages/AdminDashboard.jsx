@@ -15,33 +15,54 @@ const statusColors = {
 
 export default function AdminDashboard() {
   const [galleryCount, setGalleryCount] = useState(null);
+  const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedDateFilter, setSelectedDateFilter] = useState('All');
 
   useEffect(() => {
     let isMounted = true;
-    async function fetchGalleryCount() {
+    async function fetchDashboardData() {
       try {
-        const res = await fetch('/api/gallery/count');
-        const data = await res.json();
-        if (isMounted && typeof data.count === 'number') {
-          setGalleryCount(data.count);
+        const [galleryRes, bookingsRes] = await Promise.allSettled([
+          fetch('/api/gallery/count'),
+          fetch('/api/bookings'),
+        ]);
+
+        if (isMounted && galleryRes.status === 'fulfilled' && galleryRes.value.ok) {
+          const gData = await galleryRes.value.json();
+          if (typeof gData.count === 'number') {
+            setGalleryCount(gData.count);
+          }
+        }
+
+        if (isMounted && bookingsRes.status === 'fulfilled' && bookingsRes.value.ok) {
+          const bData = await bookingsRes.value.json();
+          if (Array.isArray(bData)) {
+            setBookings(bData);
+          }
         }
       } catch (err) {
-        console.error('Failed to fetch gallery count:', err);
+        console.error('Failed to fetch dashboard data:', err);
       } finally {
         if (isMounted) setLoading(false);
       }
     }
 
-    fetchGalleryCount();
+    fetchDashboardData();
     return () => {
       isMounted = false;
     };
   }, []);
 
   const stats = [
-    { label: 'Total Bookings', value: '128', change: '+12%', up: true, icon: '📅' },
+    {
+      label: 'Total Bookings',
+      value: loading ? '...' : String(bookings.length),
+      change: loading ? 'Syncing' : 'Live',
+      up: true,
+      icon: '📅',
+      href: '/admin/bookings',
+    },
     {
       label: 'Gallery Images',
       value: loading ? '...' : String(galleryCount ?? 0),
@@ -100,7 +121,7 @@ export default function AdminDashboard() {
                 className="bg-transparent text-[11px] font-semibold text-emerald-400 outline-none cursor-pointer pr-1"
               >
                 <option value="All" className="bg-[#0f1712] text-white">All Dates</option>
-                {Array.from(new Set(recentBookings.map((b) => b.date))).sort().map((d) => (
+                {Array.from(new Set(bookings.map((b) => b.date).filter(Boolean))).sort().map((d) => (
                   <option key={d} value={d} className="bg-[#0f1712] text-white">{d}</option>
                 ))}
               </select>
@@ -118,21 +139,36 @@ export default function AdminDashboard() {
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
-              {recentBookings
-                .filter((b) => selectedDateFilter === 'All' || b.date === selectedDateFilter)
-                .map((b) => (
-                  <tr key={b.name} className="hover:bg-white/[0.02] transition-colors">
-                    <td className="px-6 py-4 font-medium text-white">{b.name}</td>
-                    <td className="px-6 py-4 text-neutral-400">{b.package}</td>
-                    <td className="px-6 py-4 text-neutral-400">{b.date}</td>
-                    <td className="px-6 py-4 text-neutral-400">{b.guests}</td>
-                    <td className="px-6 py-4">
-                      <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${statusColors[b.status]}`}>
-                        {b.status}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
+              {loading ? (
+                <tr>
+                  <td colSpan={5} className="px-6 py-8 text-center text-xs text-neutral-500">
+                    Loading bookings...
+                  </td>
+                </tr>
+              ) : bookings.filter((b) => selectedDateFilter === 'All' || b.date === selectedDateFilter).length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="px-6 py-8 text-center text-xs text-neutral-500">
+                    No bookings found.
+                  </td>
+                </tr>
+              ) : (
+                bookings
+                  .filter((b) => selectedDateFilter === 'All' || b.date === selectedDateFilter)
+                  .slice(0, 8)
+                  .map((b) => (
+                    <tr key={b._id || b.name + b.date} className="hover:bg-white/[0.02] transition-colors">
+                      <td className="px-6 py-4 font-medium text-white">{b.name}</td>
+                      <td className="px-6 py-4 text-neutral-400">{b.package}</td>
+                      <td className="px-6 py-4 text-neutral-400">{b.date}</td>
+                      <td className="px-6 py-4 text-neutral-400">{b.guests}</td>
+                      <td className="px-6 py-4">
+                        <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${statusColors[b.status] || statusColors.Pending}`}>
+                          {b.status || 'Pending'}
+                        </span>
+                      </td>
+                    </tr>
+                  ))
+              )}
             </tbody>
           </table>
         </div>

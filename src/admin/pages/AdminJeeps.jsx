@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 const initialPackages = [
   {
@@ -6,6 +6,8 @@ const initialPackages = [
     name: 'Morning Game Drive',
     duration: '3–4 Hours',
     price: 'LKR 6,500',
+    morningPrice: 7500,
+    eveningPrice: 7000,
     badge: 'Most Popular',
     description: 'The best time to spot leopards and elephants as they head to waterholes at dawn in Yala Block 1.',
     features: ['5:30 AM – 9:30 AM', 'Max 6 passengers', 'Licensed tracker & driver', 'Bottled water included', 'Photo stop at key spots'],
@@ -16,6 +18,8 @@ const initialPackages = [
     name: 'Full Day Safari',
     duration: '8–9 Hours',
     price: 'LKR 14,500',
+    morningPrice: 14500,
+    eveningPrice: 14500,
     badge: 'Best Value',
     description: 'Full park access from dawn to dusk — maximum wildlife sightings including leopard, sloth bear, and crocodile.',
     features: ['5:30 AM – 2:30 PM', 'Max 6 passengers', 'Senior tracker', 'Lunch & refreshments', 'Block 1 + Block 5 access'],
@@ -26,6 +30,8 @@ const initialPackages = [
     name: 'Evening Sunset Drive',
     duration: '3–4 Hours',
     price: 'LKR 7,000',
+    morningPrice: 7500,
+    eveningPrice: 7000,
     badge: 'Scenic Choice',
     description: "Golden hour through Yala's lagoons — perfect for elephant herds, birds, and stunning Menik River sunsets.",
     features: ['2:30 PM – 6:30 PM', 'Max 6 passengers', 'Sunset lagoon route', 'Bottled water included'],
@@ -33,7 +39,16 @@ const initialPackages = [
   },
 ];
 
-const emptyForm = { name: '', duration: '', price: '', badge: '', description: '', features: '', active: true };
+const emptyForm = {
+  name: '',
+  duration: '',
+  morningPrice: '7500',
+  eveningPrice: '7000',
+  badge: '',
+  description: '',
+  features: '',
+  active: true,
+};
 
 export default function AdminJeeps() {
   const [packages, setPackages] = useState(initialPackages);
@@ -42,27 +57,111 @@ export default function AdminJeeps() {
   const [form, setForm] = useState(emptyForm);
   const [deleteId, setDeleteId] = useState(null);
 
+  useEffect(() => {
+    fetch('/api/packages')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setPackages(
+            data.map((p) => ({
+              ...p,
+              id: p._id || p.id,
+              morningPrice: p.morningPrice ?? 7500,
+              eveningPrice: p.eveningPrice ?? 7000,
+              features: Array.isArray(p.features) ? p.features : [],
+            }))
+          );
+        }
+      })
+      .catch((err) => console.warn('Could not fetch packages, using defaults:', err));
+  }, []);
+
   const openAdd = () => { setForm(emptyForm); setEditId(null); setShowForm(true); };
   const openEdit = (pkg) => {
-    setForm({ ...pkg, features: pkg.features.join('\n') });
-    setEditId(pkg.id);
+    setForm({
+      ...pkg,
+      morningPrice: String(pkg.morningPrice ?? 7500),
+      eveningPrice: String(pkg.eveningPrice ?? 7000),
+      features: (pkg.features || []).join('\n'),
+    });
+    setEditId(pkg._id || pkg.id);
     setShowForm(true);
   };
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
     const featuresArr = form.features.split('\n').map((f) => f.trim()).filter(Boolean);
+    const mPrice = Number(form.morningPrice) || 0;
+    const ePrice = Number(form.eveningPrice) || 0;
+    const payload = {
+      name: form.name.trim(),
+      duration: form.duration.trim(),
+      price: `LKR ${mPrice.toLocaleString()}`,
+      morningPrice: mPrice,
+      eveningPrice: ePrice,
+      badge: form.badge.trim(),
+      description: form.description.trim(),
+      features: featuresArr,
+      active: form.active,
+    };
+
     if (editId) {
-      setPackages((prev) => prev.map((p) => p.id === editId ? { ...form, id: editId, features: featuresArr } : p));
+      try {
+        const res = await fetch(`/api/packages/${editId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (res.ok) {
+          const updated = await res.json();
+          setPackages((prev) =>
+            prev.map((p) => ((p._id || p.id) === editId ? { ...updated, id: updated._id || editId } : p))
+          );
+        } else {
+          setPackages((prev) => prev.map((p) => ((p._id || p.id) === editId ? { ...payload, id: editId } : p)));
+        }
+      } catch {
+        setPackages((prev) => prev.map((p) => ((p._id || p.id) === editId ? { ...payload, id: editId } : p)));
+      }
     } else {
-      setPackages((prev) => [...prev, { ...form, id: Date.now(), features: featuresArr }]);
+      try {
+        const res = await fetch('/api/packages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (res.ok) {
+          const created = await res.json();
+          setPackages((prev) => [...prev, { ...created, id: created._id || Date.now() }]);
+        } else {
+          setPackages((prev) => [...prev, { ...payload, id: Date.now() }]);
+        }
+      } catch {
+        setPackages((prev) => [...prev, { ...payload, id: Date.now() }]);
+      }
     }
     setShowForm(false);
     setEditId(null);
   };
 
-  const handleToggle = (id) => setPackages((prev) => prev.map((p) => p.id === id ? { ...p, active: !p.active } : p));
-  const handleDelete = (id) => { setPackages((prev) => prev.filter((p) => p.id !== id)); setDeleteId(null); };
+  const handleToggle = async (id) => {
+    setPackages((prev) => prev.map((p) => ((p._id || p.id) === id ? { ...p, active: !p.active } : p)));
+    try {
+      await fetch(`/api/packages/${id}/toggle`, { method: 'PATCH' });
+    } catch (err) {
+      console.warn('Toggle package error:', err);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    setPackages((prev) => prev.filter((p) => (p._id || p.id) !== id));
+    setDeleteId(null);
+    try {
+      await fetch(`/api/packages/${id}`, { method: 'DELETE' });
+    } catch (err) {
+      console.warn('Delete package error:', err);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -87,14 +186,17 @@ export default function AdminJeeps() {
           <h2 className="text-sm font-semibold text-white mb-5">{editId ? 'Edit Package' : 'New Package'}</h2>
           <form onSubmit={handleSave} className="grid sm:grid-cols-2 gap-5">
             {[
-              { key: 'name', label: 'Package Name', placeholder: 'e.g. Morning Game Drive', required: true },
-              { key: 'duration', label: 'Duration', placeholder: 'e.g. 3–4 Hours', required: true },
-              { key: 'price', label: 'Price', placeholder: 'e.g. LKR 6,500', required: true },
-              { key: 'badge', label: 'Badge (optional)', placeholder: 'e.g. Most Popular' },
-            ].map(({ key, label, placeholder, required }) => (
+              { key: 'name', label: 'Package Name', placeholder: 'e.g. Morning Game Drive', required: true, type: 'text' },
+              { key: 'duration', label: 'Duration', placeholder: 'e.g. 3–4 Hours', required: true, type: 'text' },
+              { key: 'morningPrice', label: 'Morning Price (LKR)', placeholder: 'e.g. 7500', required: true, type: 'number' },
+              { key: 'eveningPrice', label: 'Evening Price (LKR)', placeholder: 'e.g. 7000', required: true, type: 'number' },
+              { key: 'badge', label: 'Badge (optional)', placeholder: 'e.g. Most Popular', type: 'text' },
+            ].map(({ key, label, placeholder, required, type }) => (
               <div key={key} className="space-y-1">
                 <label className="text-xs text-neutral-400 font-medium uppercase tracking-wider">{label}</label>
                 <input
+                  type={type}
+                  min={type === 'number' ? 0 : undefined}
                   required={required}
                   value={form[key]}
                   onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
@@ -158,7 +260,9 @@ export default function AdminJeeps() {
                   )}
                   {!pkg.active && <span className="text-[10px] px-2 py-0.5 rounded-full bg-neutral-500/15 text-neutral-500 border border-neutral-500/20 uppercase tracking-wider">Inactive</span>}
                 </div>
-                <p className="text-xs text-emerald-400 font-semibold mb-2">{pkg.duration} · {pkg.price} / jeep</p>
+                <p className="text-xs text-emerald-400 font-semibold mb-2">
+                  {pkg.duration} · Morning: LKR {Number(pkg.morningPrice ?? 7500).toLocaleString()} · Evening: LKR {Number(pkg.eveningPrice ?? 7000).toLocaleString()} / jeep
+                </p>
                 <p className="text-sm text-neutral-400 leading-relaxed mb-3">{pkg.description}</p>
                 <div className="flex flex-wrap gap-2">
                   {pkg.features.map((f) => (

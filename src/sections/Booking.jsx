@@ -9,20 +9,42 @@ import {
   FiLoader,
   FiArrowRight,
   FiShield,
+  FiCheck,
 } from 'react-icons/fi';
 
-const SESSIONS = [
+const FALLBACK_PACKAGES = [
   {
-    id: 'morning',
-    name: 'Morning Safari',
-    time: '5:30 AM – 9:30 AM',
-    price: 7500,
+    _id: 'default-1',
+    name: 'Morning Game Drive',
+    duration: '3–4 Hours',
+    morningPrice: 7500,
+    eveningPrice: 7000,
+    badge: 'Most Popular',
+    description: 'The best time to spot leopards and elephants as they head to waterholes at dawn in Yala Block 1.',
+    features: ['5:30 AM – 9:30 AM', 'Max 6 passengers', 'Licensed tracker & driver'],
+    active: true,
   },
   {
-    id: 'evening',
-    name: 'Evening Safari',
-    time: '2:30 PM – 6:30 PM',
-    price: 7000,
+    _id: 'default-2',
+    name: 'Full Day Safari',
+    duration: '8–9 Hours',
+    morningPrice: 14500,
+    eveningPrice: 14500,
+    badge: 'Best Value',
+    description: 'Full park access from dawn to dusk — maximum wildlife sightings including leopard, sloth bear, and crocodile.',
+    features: ['5:30 AM – 2:30 PM', 'Max 6 passengers', 'Senior tracker'],
+    active: true,
+  },
+  {
+    _id: 'default-3',
+    name: 'Evening Sunset Drive',
+    duration: '3–4 Hours',
+    morningPrice: 7500,
+    eveningPrice: 7000,
+    badge: 'Scenic Choice',
+    description: "Golden hour through Yala's lagoons — perfect for elephant herds, birds, and stunning Menik River sunsets.",
+    features: ['2:30 PM – 6:30 PM', 'Max 6 passengers', 'Sunset lagoon route'],
+    active: true,
   },
 ];
 
@@ -32,6 +54,8 @@ export default function Booking() {
   const { user } = useAuth();
 
   const todayStr = new Date().toISOString().split('T')[0];
+  const [packages, setPackages] = useState(FALLBACK_PACKAGES);
+  const [selectedPackageId, setSelectedPackageId] = useState(FALLBACK_PACKAGES[0]._id);
 
   const [form, setForm] = useState({
     name: user?.name || '',
@@ -48,6 +72,21 @@ export default function Booking() {
   const [submittedData, setSubmittedData] = useState(null);
 
   useEffect(() => {
+    fetch('/api/packages')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) {
+          const activePackages = data.filter((p) => p.active !== false);
+          if (activePackages.length > 0) {
+            setPackages(activePackages);
+            setSelectedPackageId(activePackages[0]._id || activePackages[0].id);
+          }
+        }
+      })
+      .catch((err) => console.warn('Could not fetch packages, using fallback:', err));
+  }, []);
+
+  useEffect(() => {
     if (user) {
       setForm((prev) => ({
         ...prev,
@@ -57,6 +96,27 @@ export default function Booking() {
       }));
     }
   }, [user]);
+
+  const selectedPackage =
+    packages.find((p) => (p._id || p.id) === selectedPackageId) || packages[0] || FALLBACK_PACKAGES[0];
+
+  const morningPrice = Number(selectedPackage.morningPrice) || 7500;
+  const eveningPrice = Number(selectedPackage.eveningPrice) || 7000;
+
+  const SESSIONS = [
+    {
+      id: 'morning',
+      name: 'Morning Safari',
+      time: '5:30 AM – 9:30 AM',
+      price: morningPrice,
+    },
+    {
+      id: 'evening',
+      name: 'Evening Safari',
+      time: '2:30 PM – 6:30 PM',
+      price: eveningPrice,
+    },
+  ];
 
   const activeSession = SESSIONS.find((s) => s.id === form.session) || SESSIONS[0];
   const totalAmount = activeSession.price;
@@ -75,11 +135,13 @@ export default function Booking() {
       name: form.name.trim(),
       email: form.email.trim(),
       phone: form.phone.trim(),
-      package: activeSession.name,
+      package: selectedPackage.name,
+      jeep: selectedPackage.name,
       timeSlot: `${activeSession.name} (${activeSession.time})`,
       date: form.date,
       guests: Number(form.guests) || 1,
       message: form.message.trim(),
+      totalAmount,
     };
 
     try {
@@ -96,6 +158,7 @@ export default function Booking() {
 
       setSubmittedData({
         ...payload,
+        sessionName: activeSession.name,
         totalAmount,
         bookingRef: `YALA-${new Date().getFullYear()}${String(new Date().getMonth() + 1).padStart(2, '0')}-${Math.floor(1000 + Math.random() * 9000)}`,
       });
@@ -138,7 +201,7 @@ export default function Booking() {
         isDark ? 'bg-[#0a0f0d] text-white' : 'bg-[#f0faf0] text-[#0d2b0d]'
       }`}
     >
-      <div className="max-w-3xl mx-auto relative z-10">
+      <div className="max-w-5xl mx-auto relative z-10">
         {/* Header */}
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 mb-3">
@@ -151,13 +214,75 @@ export default function Booking() {
             Book Your <span className="gradient-text">Yala Safari</span>
           </h2>
           <p className={`text-sm sm:text-base font-light ${isDark ? 'text-neutral-400' : 'text-[#4a7a4a]'}`}>
-            Fill in your details below to reserve a private 4×4 safari jeep.
+            Choose a safari package below and fill in your details to reserve your private 4×4 jeep.
           </p>
         </div>
 
-        {/* Card */}
+        {/* Small Package Cards */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+          {packages.map((pkg) => {
+            const pkgId = pkg._id || pkg.id;
+            const isSelected = pkgId === (selectedPackage._id || selectedPackage.id);
+            const mPrice = Number(pkg.morningPrice) || 7500;
+            const ePrice = Number(pkg.eveningPrice) || 7000;
+
+            return (
+              <button
+                key={pkgId}
+                type="button"
+                onClick={() => setSelectedPackageId(pkgId)}
+                className={`text-left rounded-2xl p-5 border transition-all cursor-pointer flex flex-col justify-between ${
+                  isSelected
+                    ? isDark
+                      ? 'border-emerald-500 bg-emerald-950/30 ring-1 ring-emerald-500/50 shadow-[0_0_24px_rgba(16,185,129,0.18)]'
+                      : 'border-emerald-500 bg-white ring-2 ring-emerald-500/30 shadow-md'
+                    : isDark
+                      ? 'border-white/10 bg-[#0e1612]/70 hover:border-white/25'
+                      : 'border-emerald-200 bg-white/80 hover:border-emerald-400'
+                }`}
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <div>
+                      <h3 className="font-bold text-base leading-snug">{pkg.name}</h3>
+                      <span className="text-[11px] opacity-65">{pkg.duration}</span>
+                    </div>
+                    {isSelected ? (
+                      <span className="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                        <FiCheck className="w-3.5 h-3.5" />
+                      </span>
+                    ) : (
+                      pkg.badge && (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/25 uppercase tracking-wider shrink-0">
+                          {pkg.badge}
+                        </span>
+                      )
+                    )}
+                  </div>
+
+                  <p className={`text-xs leading-relaxed mb-4 line-clamp-2 ${isDark ? 'text-neutral-400' : 'text-[#4a7a4a]'}`}>
+                    {pkg.description}
+                  </p>
+                </div>
+
+                <div className={`pt-3 border-t grid grid-cols-2 gap-2 text-xs ${isDark ? 'border-white/10' : 'border-emerald-100'}`}>
+                  <div>
+                    <span className="block text-[10px] uppercase opacity-60">Morning</span>
+                    <strong className="text-emerald-500 font-bold">LKR {mPrice.toLocaleString()}</strong>
+                  </div>
+                  <div>
+                    <span className="block text-[10px] uppercase opacity-60">Evening</span>
+                    <strong className="text-emerald-500 font-bold">LKR {ePrice.toLocaleString()}</strong>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Reservation Form Card */}
         <div
-          className={`rounded-3xl p-6 sm:p-10 border shadow-2xl backdrop-blur-xl ${
+          className={`max-w-3xl mx-auto rounded-3xl p-6 sm:p-10 border shadow-2xl backdrop-blur-xl ${
             isDark
               ? 'border-white/10 bg-[#0e1612]/85'
               : 'border-emerald-300/40 bg-white/95'
@@ -174,7 +299,8 @@ export default function Booking() {
               <h3 className="text-2xl font-extrabold mb-2">Reservation Confirmed!</h3>
               <p className={`text-sm mb-6 ${isDark ? 'text-neutral-300' : 'text-[#4a7a4a]'}`}>
                 Thank you, <strong className="text-emerald-500">{submittedData.name}</strong>. Your{' '}
-                <strong>{submittedData.package}</strong> on <strong>{submittedData.date}</strong> is booked.
+                <strong>{submittedData.package}</strong> ({submittedData.sessionName}) on{' '}
+                <strong>{submittedData.date}</strong> is booked.
               </p>
 
               <div
@@ -187,7 +313,7 @@ export default function Booking() {
                   <strong className="mt-0.5 block">{submittedData.date}</strong>
                 </div>
                 <div>
-                  <span className="opacity-60 block uppercase text-[10px]">Session</span>
+                  <span className="opacity-60 block uppercase text-[10px]">Package</span>
                   <strong className="mt-0.5 block">{submittedData.package}</strong>
                 </div>
                 <div>
@@ -281,34 +407,26 @@ export default function Booking() {
                 </div>
 
                 <div>
-                  <label className={labelCls}>
-                    <span className="inline-flex items-center gap-1.5">
-                      <FiClock className="w-3.5 h-3.5 text-emerald-500" />
-                      Morning or Evening *
-                    </span>
-                  </label>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {SESSIONS.map((s) => {
-                      const active = form.session === s.id;
+                  <label htmlFor="booking-package" className={labelCls}>Select Package *</label>
+                  <select
+                    id="booking-package"
+                    value={selectedPackage._id || selectedPackage.id}
+                    onChange={(e) => setSelectedPackageId(e.target.value)}
+                    className={inputCls}
+                  >
+                    {packages.map((pkg) => {
+                      const pkgId = pkg._id || pkg.id;
                       return (
-                        <button
-                          key={s.id}
-                          type="button"
-                          onClick={() => setForm((prev) => ({ ...prev, session: s.id }))}
-                          className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                            active
-                              ? 'border-emerald-500 bg-emerald-500/15 ring-1 ring-emerald-500/40'
-                              : isDark
-                                ? 'border-white/10 bg-[#0a0f0d]/60 hover:border-white/25'
-                                : 'border-emerald-200 bg-[#f0faf0]/60 hover:border-emerald-400'
-                          }`}
+                        <option
+                          key={pkgId}
+                          value={pkgId}
+                          className={isDark ? 'bg-[#0a0f0d] text-white' : 'bg-white text-black'}
                         >
-                          <span className="block text-xs font-bold">{s.name}</span>
-                          <span className="block text-[11px] opacity-70 mt-0.5">{s.time}</span>
-                        </button>
+                          {pkg.name} ({pkg.duration})
+                        </option>
                       );
                     })}
-                  </div>
+                  </select>
                 </div>
 
                 <div>
@@ -337,6 +455,42 @@ export default function Booking() {
                     ))}
                   </select>
                 </div>
+
+                <div className="sm:col-span-2">
+                  <label className={labelCls}>
+                    <span className="inline-flex items-center gap-1.5">
+                      <FiClock className="w-3.5 h-3.5 text-emerald-500" />
+                      Morning or Evening *
+                    </span>
+                  </label>
+                  <div className="grid grid-cols-2 gap-3">
+                    {SESSIONS.map((s) => {
+                      const active = form.session === s.id;
+                      return (
+                        <button
+                          key={s.id}
+                          type="button"
+                          onClick={() => setForm((prev) => ({ ...prev, session: s.id }))}
+                          className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                            active
+                              ? 'border-emerald-500 bg-emerald-500/15 ring-1 ring-emerald-500/40'
+                              : isDark
+                                ? 'border-white/10 bg-[#0a0f0d]/60 hover:border-white/25'
+                                : 'border-emerald-200 bg-[#f0faf0]/60 hover:border-emerald-400'
+                          }`}
+                        >
+                          <div>
+                            <span className="block text-xs font-bold">{s.name}</span>
+                            <span className="block text-[11px] opacity-70 mt-0.5">{s.time}</span>
+                          </div>
+                          <span className="text-xs font-bold text-emerald-500 shrink-0">
+                            LKR {s.price.toLocaleString()}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
 
               <div>
@@ -362,7 +516,7 @@ export default function Booking() {
               >
                 <div>
                   <span className="text-[11px] uppercase tracking-wider font-semibold opacity-70 block">
-                    Total Amount ({activeSession.name})
+                    Total Amount ({selectedPackage.name} · {activeSession.name})
                   </span>
                   <div className="flex items-baseline gap-2 mt-0.5">
                     <span className="text-2xl font-black text-emerald-500">

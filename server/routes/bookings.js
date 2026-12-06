@@ -15,7 +15,7 @@ router.get('/', async (req, res) => {
 // POST /api/bookings — called from frontend Booking form
 router.post('/', async (req, res) => {
   try {
-    const { name, email, phone, package: pkg, jeep, timeSlot, date, guests, hotel, message } = req.body;
+    const { name, email, phone, package: pkg, jeep, timeSlot, date, guests, hotel, message, totalAmount } = req.body;
     if (!name || !email || !date || !guests) {
       return res.status(400).json({ error: 'Missing required fields' });
     }
@@ -30,6 +30,7 @@ router.post('/', async (req, res) => {
       guests,
       hotel,
       message,
+      totalAmount: Number(totalAmount) || 0,
     });
     res.status(201).json(booking);
   } catch (err) {
