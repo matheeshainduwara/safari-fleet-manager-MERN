@@ -23,7 +23,7 @@ export default function AdminBookings() {
     fetch('/api/bookings')
       .then((res) => res.json())
       .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
+        if (Array.isArray(data)) {
           setBookings(
             data.map((b) => ({
               id: b._id ? `BK-${b._id.slice(-4).toUpperCase()}` : b.id || 'BK-LIVE',
@@ -32,12 +32,13 @@ export default function AdminBookings() {
               email: b.email,
               phone: b.phone,
               package: b.package,
-              jeep: b.jeep || 'Toyota Land Cruiser 70-Series Prado',
-              timeSlot: b.timeSlot || 'Morning Game Drive',
+              jeep: b.jeep || b.package || 'Safari Jeep',
+              timeSlot: b.timeSlot || b.package || 'Safari',
               date: b.date,
               guests: b.guests,
               hotel: b.hotel,
               message: b.message,
+              totalAmount: Number(b.totalAmount) || 0,
               status: b.status || 'Pending',
             }))
           );
@@ -148,8 +149,10 @@ export default function AdminBookings() {
                     <div className="flex items-center gap-2">
                       <span className="text-base">🚙</span>
                       <div>
-                        <p className="font-medium text-emerald-300 text-xs">{b.jeep}</p>
-                        <p className="text-[10px] text-neutral-500">{b.package}</p>
+                        <p className="font-medium text-emerald-300 text-xs">{b.package || b.jeep}</p>
+                        {b.totalAmount > 0 && (
+                          <p className="text-[10px] text-neutral-400">LKR {b.totalAmount.toLocaleString()}</p>
+                        )}
                       </div>
                     </div>
                   </td>
@@ -217,9 +220,17 @@ export default function AdminBookings() {
                   <span className="text-xs text-neutral-400 block">Session</span>
                   <strong className="text-white">⏰ {selectedBooking.timeSlot}</strong>
                 </div>
-                <div className="col-span-2 pt-2 border-t border-white/5">
-                  <span className="text-xs text-neutral-400 block">Selected Jeep</span>
-                  <strong className="text-emerald-400">🚙 {selectedBooking.jeep}</strong>
+                <div className="pt-2 border-t border-white/5">
+                  <span className="text-xs text-neutral-400 block">Selected Package</span>
+                  <strong className="text-emerald-400">🚙 {selectedBooking.package || selectedBooking.jeep}</strong>
+                </div>
+                <div className="pt-2 border-t border-white/5">
+                  <span className="text-xs text-neutral-400 block">Total Amount</span>
+                  <strong className="text-white">
+                    {selectedBooking.totalAmount > 0
+                      ? `LKR ${selectedBooking.totalAmount.toLocaleString()}`
+                      : '—'}
+                  </strong>
                 </div>
               </div>
 

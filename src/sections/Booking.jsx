@@ -4,12 +4,19 @@ import { useAuth } from '../context/AuthContext';
 import {
   FiCalendar,
   FiUsers,
+  FiMapPin,
   FiCheckCircle,
   FiLoader,
   FiArrowRight,
   FiShield,
   FiCheck,
 } from 'react-icons/fi';
+
+const PICKUP_AREAS = [
+  { id: 'Tissamaharama', label: 'Tissamaharama', query: 'Tissamaharama, Sri Lanka' },
+  { id: 'Kirinda', label: 'Kirinda', query: 'Kirinda, Sri Lanka' },
+  { id: 'Kataragama', label: 'Kataragama', query: 'Kataragama, Sri Lanka' },
+];
 
 const FALLBACK_PACKAGES = [
   {
@@ -65,6 +72,8 @@ export default function Booking() {
     phone: user?.phone || '',
     date: todayStr,
     guests: '2',
+    pickupArea: 'Tissamaharama',
+    pickupDetails: '',
     message: '',
   });
 
@@ -114,6 +123,10 @@ export default function Booking() {
     setError('');
     setIsSubmitting(true);
 
+    const pickupLocation = form.pickupDetails.trim()
+      ? `${form.pickupArea} — ${form.pickupDetails.trim()}`
+      : form.pickupArea;
+
     const payload = {
       name: form.name.trim(),
       email: form.email.trim(),
@@ -123,6 +136,7 @@ export default function Booking() {
       timeSlot: selectedPackage.duration || selectedPackage.name,
       date: form.date,
       guests: Number(form.guests) || 1,
+      hotel: pickupLocation,
       message: form.message.trim(),
       totalAmount,
     };
@@ -160,6 +174,8 @@ export default function Booking() {
       phone: user?.phone || '',
       date: todayStr,
       guests: '2',
+      pickupArea: 'Tissamaharama',
+      pickupDetails: '',
       message: '',
     });
   };
@@ -428,6 +444,57 @@ export default function Booking() {
                       </option>
                     ))}
                   </select>
+                </div>
+              </div>
+
+              {/* Pickup Area (Tissamaharama, Kirinda, Kataragama) + Google Map Marking */}
+              <div
+                className={`p-4 sm:p-5 rounded-2xl border space-y-4 ${
+                  isDark ? 'bg-white/[0.02] border-white/10' : 'bg-[#f0faf0]/60 border-emerald-200'
+                }`}
+              >
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="booking-pickup-area" className={labelCls}>
+                      <span className="inline-flex items-center gap-1.5">
+                        <FiMapPin className="w-3.5 h-3.5 text-emerald-500" />
+                        Pickup Area * (Allowed Zones)
+                      </span>
+                    </label>
+                    <select
+                      id="booking-pickup-area"
+                      name="pickupArea"
+                      required
+                      value={form.pickupArea}
+                      onChange={handleChange}
+                      className={inputCls}
+                    >
+                      {PICKUP_AREAS.map((area) => (
+                        <option
+                          key={area.id}
+                          value={area.id}
+                          className={isDark ? 'bg-[#0a0f0d] text-white' : 'bg-white text-black'}
+                        >
+                          {area.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="booking-pickup-details" className={labelCls}>
+                      Hotel / Pickup Point in {form.pickupArea}
+                    </label>
+                    <input
+                      id="booking-pickup-details"
+                      name="pickupDetails"
+                      type="text"
+                      value={form.pickupDetails}
+                      onChange={handleChange}
+                      placeholder={`e.g. Hotel or landmark in ${form.pickupArea}`}
+                      className={inputCls}
+                    />
+                  </div>
                 </div>
               </div>
 
