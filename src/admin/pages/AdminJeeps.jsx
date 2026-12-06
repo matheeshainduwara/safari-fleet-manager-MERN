@@ -42,8 +42,7 @@ const initialPackages = [
 const emptyForm = {
   name: '',
   duration: '',
-  morningPrice: '7500',
-  eveningPrice: '7000',
+  price: '',
   badge: '',
   description: '',
   features: '',
@@ -66,8 +65,6 @@ export default function AdminJeeps() {
             data.map((p) => ({
               ...p,
               id: p._id || p.id,
-              morningPrice: p.morningPrice ?? 7500,
-              eveningPrice: p.eveningPrice ?? 7000,
               features: Array.isArray(p.features) ? p.features : [],
             }))
           );
@@ -80,8 +77,6 @@ export default function AdminJeeps() {
   const openEdit = (pkg) => {
     setForm({
       ...pkg,
-      morningPrice: String(pkg.morningPrice ?? 7500),
-      eveningPrice: String(pkg.eveningPrice ?? 7000),
       features: (pkg.features || []).join('\n'),
     });
     setEditId(pkg._id || pkg.id);
@@ -91,14 +86,10 @@ export default function AdminJeeps() {
   const handleSave = async (e) => {
     e.preventDefault();
     const featuresArr = form.features.split('\n').map((f) => f.trim()).filter(Boolean);
-    const mPrice = Number(form.morningPrice) || 0;
-    const ePrice = Number(form.eveningPrice) || 0;
     const payload = {
       name: form.name.trim(),
       duration: form.duration.trim(),
-      price: `LKR ${mPrice.toLocaleString()}`,
-      morningPrice: mPrice,
-      eveningPrice: ePrice,
+      price: form.price.trim(),
       badge: form.badge.trim(),
       description: form.description.trim(),
       features: featuresArr,
@@ -186,17 +177,14 @@ export default function AdminJeeps() {
           <h2 className="text-sm font-semibold text-white mb-5">{editId ? 'Edit Package' : 'New Package'}</h2>
           <form onSubmit={handleSave} className="grid sm:grid-cols-2 gap-5">
             {[
-              { key: 'name', label: 'Package Name', placeholder: 'e.g. Morning Game Drive', required: true, type: 'text' },
-              { key: 'duration', label: 'Duration', placeholder: 'e.g. 3–4 Hours', required: true, type: 'text' },
-              { key: 'morningPrice', label: 'Morning Price (LKR)', placeholder: 'e.g. 7500', required: true, type: 'number' },
-              { key: 'eveningPrice', label: 'Evening Price (LKR)', placeholder: 'e.g. 7000', required: true, type: 'number' },
-              { key: 'badge', label: 'Badge (optional)', placeholder: 'e.g. Most Popular', type: 'text' },
-            ].map(({ key, label, placeholder, required, type }) => (
+              { key: 'name', label: 'Package Name', placeholder: 'e.g. Morning Game Drive', required: true },
+              { key: 'duration', label: 'Duration', placeholder: 'e.g. 3–4 Hours', required: true },
+              { key: 'price', label: 'Price', placeholder: 'e.g. LKR 7,500', required: true },
+              { key: 'badge', label: 'Badge (optional)', placeholder: 'e.g. Most Popular' },
+            ].map(({ key, label, placeholder, required }) => (
               <div key={key} className="space-y-1">
                 <label className="text-xs text-neutral-400 font-medium uppercase tracking-wider">{label}</label>
                 <input
-                  type={type}
-                  min={type === 'number' ? 0 : undefined}
                   required={required}
                   value={form[key]}
                   onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
@@ -261,7 +249,7 @@ export default function AdminJeeps() {
                   {!pkg.active && <span className="text-[10px] px-2 py-0.5 rounded-full bg-neutral-500/15 text-neutral-500 border border-neutral-500/20 uppercase tracking-wider">Inactive</span>}
                 </div>
                 <p className="text-xs text-emerald-400 font-semibold mb-2">
-                  {pkg.duration} · Morning: LKR {Number(pkg.morningPrice ?? 7500).toLocaleString()} · Evening: LKR {Number(pkg.eveningPrice ?? 7000).toLocaleString()} / jeep
+                  {pkg.duration} · {pkg.price} / jeep
                 </p>
                 <p className="text-sm text-neutral-400 leading-relaxed mb-3">{pkg.description}</p>
                 <div className="flex flex-wrap gap-2">

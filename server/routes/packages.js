@@ -15,18 +15,14 @@ router.get('/', async (req, res) => {
 // POST /api/packages — admin adds new package
 router.post('/', async (req, res) => {
   try {
-    const { name, duration, price, morningPrice, eveningPrice, badge, description, features, active } = req.body;
-    if (!name || !duration || !description) {
+    const { name, duration, price, badge, description, features, active } = req.body;
+    if (!name || !duration || !price || !description) {
       return res.status(400).json({ error: 'Missing required fields' });
     }
-    const mPrice = Number(morningPrice) || 7500;
-    const ePrice = Number(eveningPrice) || 7000;
     const pkg = await Package.create({
       name,
       duration,
-      price: price || `LKR ${mPrice.toLocaleString()}`,
-      morningPrice: mPrice,
-      eveningPrice: ePrice,
+      price,
       badge,
       description,
       features,

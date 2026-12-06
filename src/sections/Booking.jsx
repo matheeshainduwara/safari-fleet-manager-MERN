@@ -3,7 +3,6 @@ import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import {
   FiCalendar,
-  FiClock,
   FiUsers,
   FiCheckCircle,
   FiLoader,
@@ -17,8 +16,7 @@ const FALLBACK_PACKAGES = [
     _id: 'default-1',
     name: 'Morning Game Drive',
     duration: '3–4 Hours',
-    morningPrice: 7500,
-    eveningPrice: 7000,
+    price: 'LKR 7,500',
     badge: 'Most Popular',
     description: 'The best time to spot leopards and elephants as they head to waterholes at dawn in Yala Block 1.',
     features: ['5:30 AM – 9:30 AM', 'Max 6 passengers', 'Licensed tracker & driver'],
@@ -28,8 +26,7 @@ const FALLBACK_PACKAGES = [
     _id: 'default-2',
     name: 'Full Day Safari',
     duration: '8–9 Hours',
-    morningPrice: 14500,
-    eveningPrice: 14500,
+    price: 'LKR 14,500',
     badge: 'Best Value',
     description: 'Full park access from dawn to dusk — maximum wildlife sightings including leopard, sloth bear, and crocodile.',
     features: ['5:30 AM – 2:30 PM', 'Max 6 passengers', 'Senior tracker'],
@@ -39,14 +36,19 @@ const FALLBACK_PACKAGES = [
     _id: 'default-3',
     name: 'Evening Sunset Drive',
     duration: '3–4 Hours',
-    morningPrice: 7500,
-    eveningPrice: 7000,
+    price: 'LKR 7,000',
     badge: 'Scenic Choice',
     description: "Golden hour through Yala's lagoons — perfect for elephant herds, birds, and stunning Menik River sunsets.",
     features: ['2:30 PM – 6:30 PM', 'Max 6 passengers', 'Sunset lagoon route'],
     active: true,
   },
 ];
+
+function parseNumericPrice(priceStr) {
+  if (typeof priceStr === 'number') return priceStr;
+  const digits = String(priceStr || '').replace(/[^0-9]/g, '');
+  return digits ? Number(digits) : 0;
+}
 
 export default function Booking() {
   const sectionRef = useRef(null);
@@ -62,7 +64,6 @@ export default function Booking() {
     email: user?.email || '',
     phone: user?.phone || '',
     date: todayStr,
-    session: 'morning',
     guests: '2',
     message: '',
   });
@@ -100,26 +101,8 @@ export default function Booking() {
   const selectedPackage =
     packages.find((p) => (p._id || p.id) === selectedPackageId) || packages[0] || FALLBACK_PACKAGES[0];
 
-  const morningPrice = Number(selectedPackage.morningPrice) || 7500;
-  const eveningPrice = Number(selectedPackage.eveningPrice) || 7000;
-
-  const SESSIONS = [
-    {
-      id: 'morning',
-      name: 'Morning Safari',
-      time: '5:30 AM – 9:30 AM',
-      price: morningPrice,
-    },
-    {
-      id: 'evening',
-      name: 'Evening Safari',
-      time: '2:30 PM – 6:30 PM',
-      price: eveningPrice,
-    },
-  ];
-
-  const activeSession = SESSIONS.find((s) => s.id === form.session) || SESSIONS[0];
-  const totalAmount = activeSession.price;
+  const totalAmount = parseNumericPrice(selectedPackage.price);
+  const displayPrice = selectedPackage.price || `LKR ${totalAmount.toLocaleString()}`;
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -137,7 +120,7 @@ export default function Booking() {
       phone: form.phone.trim(),
       package: selectedPackage.name,
       jeep: selectedPackage.name,
-      timeSlot: `${activeSession.name} (${activeSession.time})`,
+      timeSlot: selectedPackage.duration || selectedPackage.name,
       date: form.date,
       guests: Number(form.guests) || 1,
       message: form.message.trim(),
@@ -158,8 +141,7 @@ export default function Booking() {
 
       setSubmittedData({
         ...payload,
-        sessionName: activeSession.name,
-        totalAmount,
+        displayPrice,
         bookingRef: `YALA-${new Date().getFullYear()}${String(new Date().getMonth() + 1).padStart(2, '0')}-${Math.floor(1000 + Math.random() * 9000)}`,
       });
     } catch (err) {
@@ -177,7 +159,6 @@ export default function Booking() {
       email: user?.email || '',
       phone: user?.phone || '',
       date: todayStr,
-      session: 'morning',
       guests: '2',
       message: '',
     });
@@ -223,8 +204,6 @@ export default function Booking() {
           {packages.map((pkg) => {
             const pkgId = pkg._id || pkg.id;
             const isSelected = pkgId === (selectedPackage._id || selectedPackage.id);
-            const mPrice = Number(pkg.morningPrice) || 7500;
-            const ePrice = Number(pkg.eveningPrice) || 7000;
 
             return (
               <button
@@ -265,15 +244,9 @@ export default function Booking() {
                   </p>
                 </div>
 
-                <div className={`pt-3 border-t grid grid-cols-2 gap-2 text-xs ${isDark ? 'border-white/10' : 'border-emerald-100'}`}>
-                  <div>
-                    <span className="block text-[10px] uppercase opacity-60">Morning</span>
-                    <strong className="text-emerald-500 font-bold">LKR {mPrice.toLocaleString()}</strong>
-                  </div>
-                  <div>
-                    <span className="block text-[10px] uppercase opacity-60">Evening</span>
-                    <strong className="text-emerald-500 font-bold">LKR {ePrice.toLocaleString()}</strong>
-                  </div>
+                <div className={`pt-3 border-t flex items-center justify-between text-xs ${isDark ? 'border-white/10' : 'border-emerald-100'}`}>
+                  <span className="text-[11px] uppercase opacity-60">Package Rate</span>
+                  <strong className="text-emerald-500 font-bold text-sm">{pkg.price}</strong>
                 </div>
               </button>
             );
@@ -299,8 +272,7 @@ export default function Booking() {
               <h3 className="text-2xl font-extrabold mb-2">Reservation Confirmed!</h3>
               <p className={`text-sm mb-6 ${isDark ? 'text-neutral-300' : 'text-[#4a7a4a]'}`}>
                 Thank you, <strong className="text-emerald-500">{submittedData.name}</strong>. Your{' '}
-                <strong>{submittedData.package}</strong> ({submittedData.sessionName}) on{' '}
-                <strong>{submittedData.date}</strong> is booked.
+                <strong>{submittedData.package}</strong> on <strong>{submittedData.date}</strong> is booked.
               </p>
 
               <div
@@ -322,9 +294,7 @@ export default function Booking() {
                 </div>
                 <div>
                   <span className="opacity-60 block uppercase text-[10px]">Total Amount</span>
-                  <strong className="mt-0.5 block text-emerald-500">
-                    LKR {submittedData.totalAmount.toLocaleString()}
-                  </strong>
+                  <strong className="mt-0.5 block text-emerald-500">{submittedData.displayPrice}</strong>
                 </div>
               </div>
 
@@ -422,7 +392,7 @@ export default function Booking() {
                           value={pkgId}
                           className={isDark ? 'bg-[#0a0f0d] text-white' : 'bg-white text-black'}
                         >
-                          {pkg.name} ({pkg.duration})
+                          {pkg.name} ({pkg.price})
                         </option>
                       );
                     })}
@@ -455,42 +425,6 @@ export default function Booking() {
                     ))}
                   </select>
                 </div>
-
-                <div className="sm:col-span-2">
-                  <label className={labelCls}>
-                    <span className="inline-flex items-center gap-1.5">
-                      <FiClock className="w-3.5 h-3.5 text-emerald-500" />
-                      Morning or Evening *
-                    </span>
-                  </label>
-                  <div className="grid grid-cols-2 gap-3">
-                    {SESSIONS.map((s) => {
-                      const active = form.session === s.id;
-                      return (
-                        <button
-                          key={s.id}
-                          type="button"
-                          onClick={() => setForm((prev) => ({ ...prev, session: s.id }))}
-                          className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
-                            active
-                              ? 'border-emerald-500 bg-emerald-500/15 ring-1 ring-emerald-500/40'
-                              : isDark
-                                ? 'border-white/10 bg-[#0a0f0d]/60 hover:border-white/25'
-                                : 'border-emerald-200 bg-[#f0faf0]/60 hover:border-emerald-400'
-                          }`}
-                        >
-                          <div>
-                            <span className="block text-xs font-bold">{s.name}</span>
-                            <span className="block text-[11px] opacity-70 mt-0.5">{s.time}</span>
-                          </div>
-                          <span className="text-xs font-bold text-emerald-500 shrink-0">
-                            LKR {s.price.toLocaleString()}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
               </div>
 
               <div>
@@ -516,12 +450,10 @@ export default function Booking() {
               >
                 <div>
                   <span className="text-[11px] uppercase tracking-wider font-semibold opacity-70 block">
-                    Total Amount ({selectedPackage.name} · {activeSession.name})
+                    Total Amount ({selectedPackage.name})
                   </span>
                   <div className="flex items-baseline gap-2 mt-0.5">
-                    <span className="text-2xl font-black text-emerald-500">
-                      LKR {totalAmount.toLocaleString()}
-                    </span>
+                    <span className="text-2xl font-black text-emerald-500">{displayPrice}</span>
                     <span className="text-xs opacity-65">per private jeep (up to 6 persons)</span>
                   </div>
                 </div>
