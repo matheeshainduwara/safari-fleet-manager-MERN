@@ -61,22 +61,43 @@ app.get('/api/health', (req, res) => res.json({
   mongoStatus: mongoose.connection.readyState === 1 ? 'connected' : 'connecting_or_disconnected'
 }));
 
-// Start the Express server
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
+// ─── MongoDB Connection (cached for Serverless / Vercel) ───────────────────────
+let cachedPromise = null;
+async function connectDB() {
+  if (mongoose.connection.readyState === 1) return;
+  if (!process.env.MONGODB_URI) {
+    console.warn('⚠️  MONGODB_URI is not defined in .env. API will run in fallback offline mode.');
+    return;
+  }
+  if (!cachedPromise) {
+    cachedPromise = mongoose.connect(process.env.MONGODB_URI).then(() => {
+      console.log('✅ Connected to MongoDB Atlas');
+    }).catch((err) => {
+      cachedPromise = null;
+      console.error('❌ MongoDB connection failed:', err.message);
+      throw err;
+    });
+  }
+  await cachedPromise;
+}
+
+// Ensure DB is connected on every serverless request
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+  } catch {
+    // Allow routes to handle DB unavailability gracefully
+  }
+  next();
 });
 
-// ─── MongoDB Connection ───────────────────────────────────────────────────────
-if (!process.env.MONGODB_URI) {
-  console.warn('⚠️  MONGODB_URI is not defined in .env. API will run in fallback offline mode.');
-} else {
-  mongoose.connect(process.env.MONGODB_URI)
-    .then(() => {
-      console.log('✅ Connected to MongoDB Atlas');
-    })
-    .catch((err) => {
-      console.error('❌ MongoDB connection failed:', err.message);
-      console.error('👉 TIP: Ensure your IP is whitelisted in MongoDB Atlas -> Network Access (set 0.0.0.0/0 to allow from anywhere).');
-    });
+// Start local HTTP server only when run directly (not on Vercel Serverless)
+if (require.main === module) {
+  connectDB().catch(() => {});
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running on http://localhost:${PORT}`);
+  });
 }
+
+module.exports = app;
 

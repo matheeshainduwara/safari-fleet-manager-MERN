@@ -499,7 +499,7 @@ export default function Booking() {
                   rows={3}
                   value={form.message}
                   onChange={handleChange}
-                  placeholder="Hotel pickup location, wildlife interests, or any special requests..."
+                  placeholder="Wildlife interests, or any special requests..."
                   className={`${inputCls} resize-none`}
                 />
               </div>
