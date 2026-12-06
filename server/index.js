@@ -46,6 +46,42 @@ app.use(express.urlencoded({ limit: '50mb', extended: true }));
 // Serve static images directly from public/images
 app.use('/images', express.static(path.join(__dirname, '../public/images')));
 
+// ─── MongoDB Connection (cached for Serverless / Vercel) ───────────────────────
+let cachedPromise = null;
+let lastDbError = null;
+async function connectDB() {
+  if (mongoose.connection.readyState === 1) return;
+  if (!process.env.MONGODB_URI) {
+    lastDbError = 'MONGODB_URI is not defined';
+    console.warn('⚠️  MONGODB_URI is not defined in .env. API will run in fallback offline mode.');
+    return;
+  }
+  if (!cachedPromise) {
+    cachedPromise = mongoose.connect(process.env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 5000,
+    }).then(() => {
+      lastDbError = null;
+      console.log('✅ Connected to MongoDB Atlas');
+    }).catch((err) => {
+      cachedPromise = null;
+      lastDbError = err.message;
+      console.error('❌ MongoDB connection failed:', err.message);
+      throw err;
+    });
+  }
+  await cachedPromise;
+}
+
+// Ensure DB is connected on every request before hitting routes
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+  } catch {
+    // Allow routes to handle DB unavailability gracefully
+  }
+  next();
+});
+
 // ─── Routes ───────────────────────────────────────────────────────────────────
 app.use('/api/gallery', require('./routes/gallery'));
 app.use('/api/bookings', require('./routes/bookings'));
@@ -58,38 +94,10 @@ app.get('/', (req, res) => res.json({ status: 'ok', message: 'Safari Portal API 
 app.get('/api/health', (req, res) => res.json({
   status: 'ok',
   message: 'Safari Portal API running',
-  mongoStatus: mongoose.connection.readyState === 1 ? 'connected' : 'connecting_or_disconnected'
+  hasMongoUri: !!process.env.MONGODB_URI,
+  mongoStatus: mongoose.connection.readyState === 1 ? 'connected' : 'connecting_or_disconnected',
+  mongoError: lastDbError,
 }));
-
-// ─── MongoDB Connection (cached for Serverless / Vercel) ───────────────────────
-let cachedPromise = null;
-async function connectDB() {
-  if (mongoose.connection.readyState === 1) return;
-  if (!process.env.MONGODB_URI) {
-    console.warn('⚠️  MONGODB_URI is not defined in .env. API will run in fallback offline mode.');
-    return;
-  }
-  if (!cachedPromise) {
-    cachedPromise = mongoose.connect(process.env.MONGODB_URI).then(() => {
-      console.log('✅ Connected to MongoDB Atlas');
-    }).catch((err) => {
-      cachedPromise = null;
-      console.error('❌ MongoDB connection failed:', err.message);
-      throw err;
-    });
-  }
-  await cachedPromise;
-}
-
-// Ensure DB is connected on every serverless request
-app.use(async (req, res, next) => {
-  try {
-    await connectDB();
-  } catch {
-    // Allow routes to handle DB unavailability gracefully
-  }
-  next();
-});
 
 // Start local HTTP server only when run directly (not on Vercel Serverless)
 if (require.main === module) {
