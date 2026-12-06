@@ -182,20 +182,24 @@ export default function Booking() {
         isDark ? 'bg-[#0a0f0d] text-white' : 'bg-[#f0faf0] text-[#0d2b0d]'
       }`}
     >
-      <div className="max-w-5xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-bold tracking-widest uppercase text-emerald-500">
-              Safari Reservation
-            </span>
+        <div className="mb-12 grid lg:grid-cols-[0.95fr_1fr] gap-6 lg:gap-12 items-end">
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-xs font-bold tracking-widest uppercase text-emerald-500">
+                Safari Reservation
+              </span>
+            </div>
+            <h2 className="text-[2.2rem] sm:text-[2.8rem] md:text-[3.2rem] font-black tracking-tight leading-[1.08]">
+              Book Your <br />
+              <span className="gradient-text">Yala Safari.</span>
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-3">
-            Book Your <span className="gradient-text">Yala Safari</span>
-          </h2>
-          <p className={`text-sm sm:text-base font-light ${isDark ? 'text-neutral-400' : 'text-[#4a7a4a]'}`}>
-            Choose a safari package below and fill in your details to reserve your private 4×4 jeep.
+
+          <p className={`text-[15px] sm:text-[16px] leading-relaxed font-normal ${isDark ? 'text-white/85' : 'text-emerald-950/85'}`}>
+            Choose a safari package below and fill in your details to reserve your private 4×4 jeep with a licensed park tracker.
           </p>
         </div>
 
@@ -239,7 +243,7 @@ export default function Booking() {
                     )}
                   </div>
 
-                  <p className={`text-xs leading-relaxed mb-4 line-clamp-2 ${isDark ? 'text-neutral-400' : 'text-[#4a7a4a]'}`}>
+                  <p className={`text-xs leading-relaxed mb-4 ${isDark ? 'text-neutral-400' : 'text-[#4a7a4a]'}`}>
                     {pkg.description}
                   </p>
                 </div>
