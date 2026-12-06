@@ -180,23 +180,20 @@ export default function Booking() {
     });
   };
 
-  const inputCls = `w-full rounded-xl px-4 py-3 text-sm transition-all duration-200 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 ${
-    isDark
-      ? 'bg-[#0a0f0d]/80 border border-white/10 text-white placeholder-neutral-500'
-      : 'bg-[#f0faf0]/70 border border-emerald-300/50 text-[#0d2b0d] placeholder-neutral-400'
-  }`;
+  const inputCls = `w-full rounded-xl px-4 py-3 text-sm transition-all duration-200 outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 ${isDark
+    ? 'bg-[#0a0f0d]/80 border border-white/10 text-white placeholder-neutral-500'
+    : 'bg-[#f0faf0]/70 border border-emerald-300/50 text-[#0d2b0d] placeholder-neutral-400'
+    }`;
 
-  const labelCls = `block text-xs font-semibold mb-2 tracking-wider uppercase ${
-    isDark ? 'text-neutral-300' : 'text-[#2e622e]'
-  }`;
+  const labelCls = `block text-xs font-semibold mb-2 tracking-wider uppercase ${isDark ? 'text-neutral-300' : 'text-[#2e622e]'
+    }`;
 
   return (
     <section
       id="booking"
       ref={sectionRef}
-      className={`py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden font-sans transition-colors duration-300 ${
-        isDark ? 'bg-[#0a0f0d] text-white' : 'bg-[#f0faf0] text-[#0d2b0d]'
-      }`}
+      className={`py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden font-sans transition-colors duration-300 ${isDark ? 'bg-[#0a0f0d] text-white' : 'bg-[#f0faf0] text-[#0d2b0d]'
+        }`}
     >
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
@@ -230,15 +227,14 @@ export default function Booking() {
                 key={pkgId}
                 type="button"
                 onClick={() => setSelectedPackageId(pkgId)}
-                className={`text-left rounded-2xl p-5 border transition-all cursor-pointer flex flex-col justify-between ${
-                  isSelected
-                    ? isDark
-                      ? 'border-emerald-500 bg-emerald-950/30 ring-1 ring-emerald-500/50 shadow-[0_0_24px_rgba(16,185,129,0.18)]'
-                      : 'border-emerald-500 bg-white ring-2 ring-emerald-500/30 shadow-md'
-                    : isDark
-                      ? 'border-white/10 bg-[#0e1612]/70 hover:border-white/25'
-                      : 'border-emerald-200 bg-white/80 hover:border-emerald-400'
-                }`}
+                className={`text-left rounded-2xl p-5 border transition-all cursor-pointer flex flex-col justify-between ${isSelected
+                  ? isDark
+                    ? 'border-emerald-500 bg-emerald-950/30 ring-1 ring-emerald-500/50 shadow-[0_0_24px_rgba(16,185,129,0.18)]'
+                    : 'border-emerald-500 bg-white ring-2 ring-emerald-500/30 shadow-md'
+                  : isDark
+                    ? 'border-white/10 bg-[#0e1612]/70 hover:border-white/25'
+                    : 'border-emerald-200 bg-white/80 hover:border-emerald-400'
+                  }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2">
@@ -275,11 +271,10 @@ export default function Booking() {
 
         {/* Reservation Form Card */}
         <div
-          className={`max-w-3xl mx-auto rounded-3xl p-6 sm:p-10 border shadow-2xl backdrop-blur-xl ${
-            isDark
-              ? 'border-white/10 bg-[#0e1612]/85'
-              : 'border-emerald-300/40 bg-white/95'
-          }`}
+          className={`max-w-3xl mx-auto rounded-3xl p-6 sm:p-10 border shadow-2xl backdrop-blur-xl ${isDark
+            ? 'border-white/10 bg-[#0e1612]/85'
+            : 'border-emerald-300/40 bg-white/95'
+            }`}
         >
           {submittedData ? (
             <div className="text-center py-6">
@@ -296,9 +291,8 @@ export default function Booking() {
               </p>
 
               <div
-                className={`rounded-2xl p-5 text-left border mb-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs ${
-                  isDark ? 'bg-white/5 border-white/10' : 'bg-emerald-50/70 border-emerald-200'
-                }`}
+                className={`rounded-2xl p-5 text-left border mb-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs ${isDark ? 'bg-white/5 border-white/10' : 'bg-emerald-50/70 border-emerald-200'
+                  }`}
               >
                 <div>
                   <span className="opacity-60 block uppercase text-[10px]">Date</span>
@@ -449,9 +443,8 @@ export default function Booking() {
 
               {/* Pickup Area (Tissamaharama, Kirinda, Kataragama) + Google Map Marking */}
               <div
-                className={`p-4 sm:p-5 rounded-2xl border space-y-4 ${
-                  isDark ? 'bg-white/[0.02] border-white/10' : 'bg-[#f0faf0]/60 border-emerald-200'
-                }`}
+                className={`p-4 sm:p-5 rounded-2xl border space-y-4 ${isDark ? 'bg-white/[0.02] border-white/10' : 'bg-[#f0faf0]/60 border-emerald-200'
+                  }`}
               >
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
@@ -513,11 +506,10 @@ export default function Booking() {
 
               {/* Total Amount Display + Submit */}
               <div
-                className={`p-4 sm:p-5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                  isDark
-                    ? 'bg-emerald-950/25 border-emerald-500/30'
-                    : 'bg-emerald-50 border-emerald-200'
-                }`}
+                className={`p-4 sm:p-5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${isDark
+                  ? 'bg-emerald-950/25 border-emerald-500/30'
+                  : 'bg-emerald-50 border-emerald-200'
+                  }`}
               >
                 <div>
                   <span className="text-[11px] uppercase tracking-wider font-semibold opacity-70 block">

@@ -1,12 +1,5 @@
 import { useEffect, useState } from 'react';
 
-const defaultBookings = [
-  { id: 'BK001', name: 'James Perera', email: 'james@email.com', phone: '+94771234567', package: 'Full Day Safari', jeep: 'Toyota Land Cruiser 70-Series Prado', timeSlot: 'Full Day (5:30 AM)', date: '2026-10-25', guests: 4, hotel: 'Yala Village Hotel', message: 'Binoculars requested', status: 'Confirmed' },
-  { id: 'BK002', name: 'Aisha Fernando', email: 'aisha@email.com', phone: '+94712345678', package: 'Morning Game Drive', jeep: 'Toyota Hilux Supreme Bushmaster 4x4', timeSlot: 'Morning (5:30 AM)', date: '2026-10-26', guests: 2, hotel: 'Cinnamon Wild', message: 'Early pickup please', status: 'Pending' },
-  { id: 'BK003', name: 'Tom Nakamura', email: 'tom@email.com', phone: '+94773456789', package: 'Evening Sunset Drive', jeep: 'Mitsubishi L200 Safari Hunter 4x4', timeSlot: 'Evening (2:30 PM)', date: '2026-10-27', guests: 6, hotel: 'Tissamaharama Resort', message: 'Anniversary trip', status: 'Confirmed' },
-  { id: 'BK004', name: 'Sara Wijesinghe', email: 'sara@email.com', phone: '+94714567890', package: 'Full Day Safari', jeep: 'Mahindra Bolero Classic Safari 4x4', timeSlot: 'Full Day (5:30 AM)', date: '2026-10-28', guests: 3, hotel: 'Jetwing Yala', message: 'Wildlife photography', status: 'Pending' },
-];
-
 const STATUS_COLORS = {
   Confirmed: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/20',
   Pending: 'bg-amber-500/15 text-amber-400 border-amber-500/20',
@@ -14,7 +7,8 @@ const STATUS_COLORS = {
 };
 
 export default function AdminBookings() {
-  const [bookings, setBookings] = useState(defaultBookings);
+  const [bookings, setBookings] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('All');
   const [selectedDate, setSelectedDate] = useState('All');
   const [selectedBooking, setSelectedBooking] = useState(null);
@@ -44,7 +38,8 @@ export default function AdminBookings() {
           );
         }
       })
-      .catch((err) => console.warn('Could not fetch real bookings, using fallback:', err));
+      .catch((err) => console.error('Failed to fetch bookings:', err))
+      .finally(() => setLoading(false));
   }, []);
 
   const handleStatusChange = async (id, newStatus, mongoId) => {
@@ -137,7 +132,20 @@ export default function AdminBookings() {
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
-              {filteredBookings.map((b) => (
+              {loading ? (
+                <tr>
+                  <td colSpan={7} className="px-5 py-10 text-center text-xs text-neutral-500">
+                    Loading bookings...
+                  </td>
+                </tr>
+              ) : filteredBookings.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="px-5 py-10 text-center text-xs text-neutral-500">
+                    No bookings found.
+                  </td>
+                </tr>
+              ) : (
+                filteredBookings.map((b) => (
                 <tr key={b.id} className="hover:bg-white/[0.02] transition-colors">
                   <td className="px-5 py-4 font-mono text-xs text-neutral-500">{b.id}</td>
                   <td className="px-5 py-4">
@@ -187,7 +195,8 @@ export default function AdminBookings() {
                     </div>
                   </td>
                 </tr>
-              ))}
+              ))
+              )}
             </tbody>
           </table>
         </div>
