@@ -206,8 +206,7 @@ export default function Booking() {
               </span>
             </div>
             <h2 className="text-[2.2rem] sm:text-[2.8rem] md:text-[3.2rem] font-black tracking-tight leading-[1.08]">
-              Book Your <br />
-              <span className="gradient-text">Yala Safari.</span>
+              Book Your <span className="gradient-text">Yala Safari.</span>
             </h2>
           </div>
 
