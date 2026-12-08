@@ -8,9 +8,9 @@ const recentBookings = [
 ];
 
 const statusColors = {
-  Confirmed: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/20',
-  Pending: 'bg-amber-500/15 text-amber-400 border-amber-500/20',
-  Cancelled: 'bg-red-500/15 text-red-400 border-red-500/20',
+  Confirmed: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  Pending: 'bg-amber-50 text-amber-700 border-amber-200',
+  Cancelled: 'bg-red-50 text-red-700 border-red-200',
 };
 
 export default function AdminDashboard() {
@@ -79,8 +79,8 @@ export default function AdminDashboard() {
     <div className="space-y-6">
       {/* Page title */}
       <div>
-        <h1 className="text-2xl font-bold text-white tracking-tight">Dashboard</h1>
-        <p className="text-sm text-neutral-500 mt-1">Welcome back. Here's what's happening at Yala Safari.</p>
+        <h1 className="text-2xl font-bold text-[#0d2b0d] tracking-tight">Dashboard</h1>
+        <p className="text-sm text-[#4a7a4a] mt-1">Welcome back. Here's what's happening at Yala Safari.</p>
       </div>
 
       {/* Stat cards */}
@@ -91,63 +91,63 @@ export default function AdminDashboard() {
             <CardTag
               key={s.label}
               href={s.href}
-              className="bg-[#0f1712] border border-white/5 rounded-2xl p-5 hover:border-emerald-500/20 transition-all group block"
+              className="bg-white border border-emerald-200/70 rounded-2xl p-5 hover:border-emerald-400 transition-all group block shadow-sm"
             >
               <div className="flex items-start justify-between mb-4">
                 <span className="text-2xl">{s.icon}</span>
-                <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${s.up ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-amber-500/10 text-amber-400 border-amber-500/20'}`}>
+                <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${s.up ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}>
                   {s.change}
                 </span>
               </div>
-              <p className="text-3xl font-black text-white tracking-tight">{s.value}</p>
-              <p className="text-xs text-neutral-500 mt-1 font-medium">{s.label}</p>
+              <p className="text-3xl font-black text-[#0d2b0d] tracking-tight">{s.value}</p>
+              <p className="text-xs text-[#4a7a4a] mt-1 font-medium">{s.label}</p>
             </CardTag>
           );
         })}
       </div>
 
       {/* Recent bookings table */}
-      <div className="bg-[#0f1712] border border-white/5 rounded-2xl overflow-hidden">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between px-6 py-4 border-b border-white/5 gap-3">
+      <div className="bg-white border border-emerald-200/70 rounded-2xl overflow-hidden shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between px-6 py-4 border-b border-emerald-100 gap-3">
           <div className="flex items-center gap-4 flex-wrap">
-            <h2 className="text-sm font-semibold text-white">Recent Bookings</h2>
+            <h2 className="text-sm font-semibold text-[#0d2b0d]">Recent Bookings</h2>
             {/* Date filter dropdown */}
-            <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-lg px-2.5 py-1">
-              <span className="text-[11px] text-neutral-400">📅 Date:</span>
+            <div className="flex items-center gap-2 bg-[#f0faf0] border border-emerald-200 rounded-lg px-2.5 py-1">
+              <span className="text-[11px] text-[#4a7a4a]">📅 Date:</span>
               <select
                 id="dashboard-date-filter"
                 value={selectedDateFilter}
                 onChange={(e) => setSelectedDateFilter(e.target.value)}
-                className="bg-transparent text-[11px] font-semibold text-emerald-400 outline-none cursor-pointer pr-1"
+                className="bg-transparent text-[11px] font-semibold text-emerald-700 outline-none cursor-pointer pr-1"
               >
-                <option value="All" className="bg-[#0f1712] text-white">All Dates</option>
+                <option value="All" className="bg-white text-[#0d2b0d]">All Dates</option>
                 {Array.from(new Set(bookings.map((b) => b.date).filter(Boolean))).sort().map((d) => (
-                  <option key={d} value={d} className="bg-[#0f1712] text-white">{d}</option>
+                  <option key={d} value={d} className="bg-white text-[#0d2b0d]">{d}</option>
                 ))}
               </select>
             </div>
           </div>
-          <a href="/admin/bookings" className="text-xs text-emerald-400 hover:text-emerald-300 transition-colors font-medium">View all →</a>
+          <a href="/admin/bookings" className="text-xs text-emerald-700 hover:text-emerald-800 transition-colors font-semibold">View all →</a>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-white/5">
+              <tr className="border-b border-emerald-100 bg-[#f0faf0]/60">
                 {['Customer', 'Package', 'Date', 'Guests', 'Status'].map((h) => (
-                  <th key={h} className="text-left px-6 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider">{h}</th>
+                  <th key={h} className="text-left px-6 py-3 text-xs font-semibold text-[#4a7a4a] uppercase tracking-wider">{h}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-emerald-100">
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="px-6 py-8 text-center text-xs text-neutral-500">
+                  <td colSpan={5} className="px-6 py-8 text-center text-xs text-[#4a7a4a]">
                     Loading bookings...
                   </td>
                 </tr>
               ) : bookings.filter((b) => selectedDateFilter === 'All' || b.date === selectedDateFilter).length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-6 py-8 text-center text-xs text-neutral-500">
+                  <td colSpan={5} className="px-6 py-8 text-center text-xs text-[#4a7a4a]">
                     No bookings found.
                   </td>
                 </tr>
@@ -156,11 +156,11 @@ export default function AdminDashboard() {
                   .filter((b) => selectedDateFilter === 'All' || b.date === selectedDateFilter)
                   .slice(0, 8)
                   .map((b) => (
-                    <tr key={b._id || b.name + b.date} className="hover:bg-white/[0.02] transition-colors">
-                      <td className="px-6 py-4 font-medium text-white">{b.name}</td>
-                      <td className="px-6 py-4 text-neutral-400">{b.package}</td>
-                      <td className="px-6 py-4 text-neutral-400">{b.date}</td>
-                      <td className="px-6 py-4 text-neutral-400">{b.guests}</td>
+                    <tr key={b._id || b.name + b.date} className="hover:bg-[#f0faf0]/50 transition-colors">
+                      <td className="px-6 py-4 font-medium text-[#0d2b0d]">{b.name}</td>
+                      <td className="px-6 py-4 text-[#4a7a4a]">{b.package}</td>
+                      <td className="px-6 py-4 text-[#4a7a4a]">{b.date}</td>
+                      <td className="px-6 py-4 text-[#4a7a4a]">{b.guests}</td>
                       <td className="px-6 py-4">
                         <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${statusColors[b.status] || statusColors.Pending}`}>
                           {b.status || 'Pending'}
@@ -177,24 +177,24 @@ export default function AdminDashboard() {
       {/* Quick actions */}
       <div className="grid sm:grid-cols-2 gap-4">
         <a href="/admin/gallery"
-          className="group bg-[#0f1712] border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 flex items-center gap-4 transition-all hover:bg-emerald-500/5">
-          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🖼️</div>
+          className="group bg-white border border-emerald-200/70 hover:border-emerald-400 rounded-2xl p-5 flex items-center gap-4 transition-all hover:bg-emerald-50/40 shadow-sm">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🖼️</div>
           <div>
-            <p className="font-semibold text-white text-sm">Manage Gallery</p>
-            <p className="text-xs text-neutral-500 mt-0.5">Upload or remove safari photos</p>
+            <p className="font-semibold text-[#0d2b0d] text-sm">Manage Gallery</p>
+            <p className="text-xs text-[#4a7a4a] mt-0.5">Upload or remove safari photos</p>
           </div>
-          <svg className="w-4 h-4 text-neutral-600 ml-auto group-hover:text-emerald-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-4 h-4 text-[#6b9e6b] ml-auto group-hover:text-emerald-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
         </a>
         <a href="/admin/jeeps"
-          className="group bg-[#0f1712] border border-white/5 hover:border-emerald-500/30 rounded-2xl p-5 flex items-center gap-4 transition-all hover:bg-emerald-500/5">
-          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🚙</div>
+          className="group bg-white border border-emerald-200/70 hover:border-emerald-400 rounded-2xl p-5 flex items-center gap-4 transition-all hover:bg-emerald-50/40 shadow-sm">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🚙</div>
           <div>
-            <p className="font-semibold text-white text-sm">Manage Jeep Packages</p>
-            <p className="text-xs text-neutral-500 mt-0.5">Add, edit or remove safari packages</p>
+            <p className="font-semibold text-[#0d2b0d] text-sm">Manage Jeep Packages</p>
+            <p className="text-xs text-[#4a7a4a] mt-0.5">Add, edit or remove safari packages</p>
           </div>
-          <svg className="w-4 h-4 text-neutral-600 ml-auto group-hover:text-emerald-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-4 h-4 text-[#6b9e6b] ml-auto group-hover:text-emerald-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
         </a>
