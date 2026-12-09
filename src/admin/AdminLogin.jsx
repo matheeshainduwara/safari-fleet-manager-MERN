@@ -115,11 +115,7 @@ export default function AdminLogin({ onLoginSuccess }) {
 
           {/* Logo & Header */}
           <div className="text-center mb-3 sm:mb-4">
-            <div className="mx-auto w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-green-700 flex items-center justify-center shadow-sm mb-2 sm:mb-2.5">
-              <span className="text-white text-sm sm:text-base font-black tracking-wider" style={{ fontFamily: 'Playfair Display, serif' }}>
-                YS
-              </span>
-            </div>
+            <img src="/images/logo.webp" alt="360' Safari Jeep Service - Yala Logo" className="mx-auto w-14 h-14 rounded-full object-cover shadow-sm mb-2 sm:mb-2.5" />
 
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold uppercase tracking-widest mb-1 sm:mb-1.5">
               <FiShield className="w-2.5 h-2.5 text-emerald-700" />
@@ -247,7 +243,7 @@ export default function AdminLogin({ onLoginSuccess }) {
 
       {/* Bottom Footer Notice */}
       <div className="text-center text-[10px] sm:text-[11px] text-[#4a7a4a] z-10 shrink-0 py-1">
-        &copy; {new Date().getFullYear()} Yala Safari Jeep Management Portal
+        &copy; {new Date().getFullYear()} 360&apos; Safari Jeep Service - Yala
       </div>
     </div>
   );

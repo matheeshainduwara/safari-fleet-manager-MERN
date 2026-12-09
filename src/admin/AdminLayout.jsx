@@ -95,9 +95,7 @@ export default function AdminLayout() {
 
         {/* Logo */}
         <div className={`flex items-center gap-3 px-4 py-5 border-b border-emerald-200/70 ${collapsed ? 'justify-center' : ''}`}>
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-green-700 flex items-center justify-center shrink-0 shadow-sm">
-            <span className="text-white text-sm font-bold" style={{ fontFamily: 'Playfair Display, serif' }}>YS</span>
-          </div>
+          <img src="/images/logo.webp" alt="360' Safari Jeep Service - Yala Logo" className="w-11 h-11 rounded-full object-cover shrink-0 shadow-sm" />
           {!collapsed && (
             <div>
               <p className="text-sm font-bold text-[#0d2b0d] tracking-wide" style={{ fontFamily: 'Playfair Display, serif' }}>Yala Safari</p>

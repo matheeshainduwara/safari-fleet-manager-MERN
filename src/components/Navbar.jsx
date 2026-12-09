@@ -47,11 +47,13 @@ export default function Navbar() {
 
           {/* Logo */}
           <a href="#home" onClick={(e) => { e.preventDefault(); handleNavClick('#home'); }} className="flex items-center gap-3 group shrink-0">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-green-600 flex items-center justify-center shadow-[0_0_15px_rgba(52,211,153,0.5)] group-hover:scale-105 transition-transform duration-300">
-              <span className="text-white text-lg font-bold" style={{ fontFamily: 'Playfair Display, serif' }}>YS</span>
-            </div>
+            <img
+              src="/images/logo.webp"
+              alt="Yala Safari Logo"
+              className="w-12 h-12 rounded-full object-cover shadow-[0_0_15px_rgba(52,211,153,0.45)] group-hover:scale-105 transition-transform duration-300"
+            />
             <div className="transition-all duration-300">
-              <span className={`font-bold text-xl tracking-wide transition-colors duration-300 ${isDark ? 'text-white' : scrolled ? 'text-emerald-900' : 'text-emerald-900'}`} style={{ fontFamily: 'Playfair Display, serif' }}>Yala Safari</span>
+              <span className={`font-bold text-base sm:text-lg tracking-wide transition-colors duration-300 whitespace-nowrap ${isDark ? 'text-white' : scrolled ? 'text-emerald-900' : 'text-emerald-900'}`} style={{ fontFamily: 'Playfair Display, serif' }}>360&apos; Safari Jeep Service</span>
             </div>
           </a>
 

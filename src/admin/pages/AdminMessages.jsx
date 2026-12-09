@@ -82,7 +82,7 @@ export default function AdminMessages() {
                     {!msg.read && <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />}
                     <p className={`text-sm truncate ${!msg.read ? 'font-semibold text-[#0d2b0d]' : 'font-medium text-[#2e622e]'}`}>{msg.name}</p>
                   </div>
-                  <p className="text-[10px] text-[#6b9e6b] whitespace-nowrap shrink-0">{msg.time.split(' ')[1]}</p>
+                  <p className="text-[10px] text-[#6b9e6b] whitespace-nowrap shrink-0">{msg.time}</p>
                 </div>
                 <p className={`text-xs truncate mb-1 ${!msg.read ? 'text-[#0d2b0d] font-medium' : 'text-[#4a7a4a]'}`}>{msg.subject}</p>
                 <p className="text-[11px] text-[#6b9e6b] truncate">{msg.message}</p>

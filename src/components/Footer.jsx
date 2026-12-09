@@ -17,18 +17,13 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-6">
         {/* Brand */}
         <div className="flex items-center gap-3">
-          <div
-            className="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-green-700 flex items-center justify-center text-white text-sm font-bold shadow-sm"
-            style={{ fontFamily: 'Playfair Display, serif' }}
-          >
-            YS
-          </div>
+          <img src="/images/logo.webp" alt="360' Safari Jeep Service - Yala Logo" className="w-12 h-12 rounded-full object-cover shadow-sm" />
           <div>
             <span className="font-bold text-base tracking-wide block" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Yala Safari
+              360&apos; Safari Jeep Service - Yala
             </span>
             <span className={`text-[11px] font-light ${isDark ? 'text-neutral-400' : 'text-[#4a7a4a]'}`}>
-              © {currentYear} Tissamaharama, Sri Lanka · All rights reserved.
+              © {currentYear} 360&apos; Safari Jeep Service - Yala · Tissamaharama, Sri Lanka · All rights reserved.
             </span>
           </div>
         </div>

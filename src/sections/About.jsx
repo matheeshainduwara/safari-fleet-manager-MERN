@@ -221,7 +221,7 @@ export default function About() {
             <div className="reveal space-y-3.5">
               <p className={`text-[15px] sm:text-[15.5px] leading-relaxed font-normal ${isDark ? 'text-white/90' : 'text-emerald-950/85'}`}>
                 Founded by veteran tracker{' '}
-                <strong className={isDark ? 'text-white font-semibold' : 'text-emerald-900 font-semibold'}>Suresh Bandara</strong>,
+                <strong className={isDark ? 'text-white font-semibold' : 'text-emerald-900 font-semibold'}>Nelson Premarathne</strong>,
                 Yala Safari Jeep grew from a single jeep and an obsession with Yala's wildlife
                 into the park's most-requested safari service.
               </p>
