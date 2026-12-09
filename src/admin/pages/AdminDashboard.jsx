@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { FiCalendar, FiImage, FiCompass, FiMail } from 'react-icons/fi';
 
 const recentBookings = [
   { name: 'James Perera', package: 'Full Day Safari', date: '2026-10-02', guests: 4, status: 'Confirmed' },
@@ -60,7 +61,7 @@ export default function AdminDashboard() {
       value: loading ? '...' : String(bookings.length),
       change: loading ? 'Syncing' : 'Live',
       up: true,
-      icon: '📅',
+      icon: <FiCalendar className="w-4 h-4 text-emerald-700" />,
       href: '/admin/bookings',
     },
     {
@@ -68,11 +69,11 @@ export default function AdminDashboard() {
       value: loading ? '...' : String(galleryCount ?? 0),
       change: loading ? 'Syncing' : 'Live',
       up: true,
-      icon: '🖼️',
+      icon: <FiImage className="w-4 h-4 text-emerald-700" />,
       href: '/admin/gallery',
     },
-    { label: 'Jeep Packages', value: '3', change: 'Active', up: true, icon: '🚙' },
-    { label: 'New Messages', value: '7', change: 'Unread', up: false, icon: '✉️' },
+    { label: 'Jeep Packages', value: '3', change: 'Active', up: true, icon: <FiCompass className="w-4 h-4 text-emerald-700" />, href: '/admin/jeeps' },
+    { label: 'New Messages', value: '7', change: 'Unread', up: false, icon: <FiMail className="w-4 h-4 text-amber-700" />, href: '/admin/messages' },
   ];
 
   return (
@@ -84,23 +85,25 @@ export default function AdminDashboard() {
       </div>
 
       {/* Stat cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         {stats.map((s) => {
           const CardTag = s.href ? 'a' : 'div';
           return (
             <CardTag
               key={s.label}
               href={s.href}
-              className="bg-white border border-emerald-200/70 rounded-2xl p-5 hover:border-emerald-400 transition-all group block shadow-sm"
+              className="bg-white border border-emerald-200/70 rounded-xl p-4 hover:border-emerald-400 transition-all group block shadow-sm"
             >
-              <div className="flex items-start justify-between mb-4">
-                <span className="text-2xl">{s.icon}</span>
-                <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${s.up ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}>
+              <div className="flex items-center justify-between mb-2.5">
+                <div className={`w-8 h-8 rounded-lg flex items-center justify-center border ${s.up ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'}`}>
+                  {s.icon}
+                </div>
+                <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${s.up ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}>
                   {s.change}
                 </span>
               </div>
-              <p className="text-3xl font-black text-[#0d2b0d] tracking-tight">{s.value}</p>
-              <p className="text-xs text-[#4a7a4a] mt-1 font-medium">{s.label}</p>
+              <p className="text-2xl font-black text-[#0d2b0d] tracking-tight">{s.value}</p>
+              <p className="text-xs text-[#4a7a4a] mt-0.5 font-medium">{s.label}</p>
             </CardTag>
           );
         })}
@@ -113,7 +116,8 @@ export default function AdminDashboard() {
             <h2 className="text-sm font-semibold text-[#0d2b0d]">Recent Bookings</h2>
             {/* Date filter dropdown */}
             <div className="flex items-center gap-2 bg-[#f0faf0] border border-emerald-200 rounded-lg px-2.5 py-1">
-              <span className="text-[11px] text-[#4a7a4a]">📅 Date:</span>
+              <FiCalendar className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+              <span className="text-[11px] text-[#4a7a4a]">Date:</span>
               <select
                 id="dashboard-date-filter"
                 value={selectedDateFilter}
@@ -177,8 +181,10 @@ export default function AdminDashboard() {
       {/* Quick actions */}
       <div className="grid sm:grid-cols-2 gap-4">
         <a href="/admin/gallery"
-          className="group bg-white border border-emerald-200/70 hover:border-emerald-400 rounded-2xl p-5 flex items-center gap-4 transition-all hover:bg-emerald-50/40 shadow-sm">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🖼️</div>
+          className="group bg-white border border-emerald-200/70 hover:border-emerald-400 rounded-2xl p-4 flex items-center gap-4 transition-all hover:bg-emerald-50/40 shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <FiImage className="w-5 h-5 text-emerald-700" />
+          </div>
           <div>
             <p className="font-semibold text-[#0d2b0d] text-sm">Manage Gallery</p>
             <p className="text-xs text-[#4a7a4a] mt-0.5">Upload or remove safari photos</p>
@@ -188,8 +194,10 @@ export default function AdminDashboard() {
           </svg>
         </a>
         <a href="/admin/jeeps"
-          className="group bg-white border border-emerald-200/70 hover:border-emerald-400 rounded-2xl p-5 flex items-center gap-4 transition-all hover:bg-emerald-50/40 shadow-sm">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🚙</div>
+          className="group bg-white border border-emerald-200/70 hover:border-emerald-400 rounded-2xl p-4 flex items-center gap-4 transition-all hover:bg-emerald-50/40 shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <FiCompass className="w-5 h-5 text-emerald-700" />
+          </div>
           <div>
             <p className="font-semibold text-[#0d2b0d] text-sm">Manage Jeep Packages</p>
             <p className="text-xs text-[#4a7a4a] mt-0.5">Add, edit or remove safari packages</p>

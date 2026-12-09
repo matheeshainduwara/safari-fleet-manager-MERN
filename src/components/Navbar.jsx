@@ -116,9 +116,15 @@ export default function Navbar() {
                   }`}
                 >
                   <div className="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold">
-                    {user?.name?.[0]?.toUpperCase() || 'U'}
+                    {['admin', 'superadmin', 'moderator'].includes(user?.role)
+                      ? 'A'
+                      : user?.name?.[0]?.toUpperCase() || 'U'}
                   </div>
-                  <span className="max-w-[100px] truncate">{user?.name?.split(' ')[0]}</span>
+                  <span className="max-w-[100px] truncate">
+                    {['admin', 'superadmin', 'moderator'].includes(user?.role)
+                      ? 'Admin'
+                      : user?.name?.split(' ')[0]}
+                  </span>
                 </button>
 
                 {userDropdown && (

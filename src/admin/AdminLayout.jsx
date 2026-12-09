@@ -60,6 +60,7 @@ const navItems = [
 export default function AdminLayout() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const navigate = useNavigate();
   const { user, logout } = useAuth();
 
@@ -172,10 +173,7 @@ export default function AdminLayout() {
                   </svg>
                 </button>
                 <button
-                  onClick={() => {
-                    logout();
-                    navigate('/admin');
-                  }}
+                  onClick={() => setShowLogoutConfirm(true)}
                   className="p-1 rounded-lg text-[#4a7a4a] hover:text-red-600 hover:bg-red-50 transition-colors"
                   title="Sign out of Admin"
                 >
@@ -208,6 +206,49 @@ export default function AdminLayout() {
           <Outlet />
         </main>
       </div>
+
+      {/* Sign Out Confirmation Modal */}
+      {showLogoutConfirm && (
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          onClick={() => setShowLogoutConfirm(false)}
+        >
+          <div
+            className="bg-white border border-emerald-200 rounded-2xl p-6 max-w-sm w-full shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-12 h-12 bg-red-50 border border-red-200 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+            </div>
+            <h3 className="text-[#0d2b0d] font-bold text-center mb-2">Sign Out?</h3>
+            <p className="text-[#4a7a4a] text-sm text-center mb-6">
+              Are you sure you want to sign out of the admin dashboard?
+            </p>
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={() => setShowLogoutConfirm(false)}
+                className="flex-1 py-2.5 rounded-xl bg-[#f0faf0] hover:bg-emerald-100 text-[#0d2b0d] text-sm font-medium border border-emerald-200 transition-all"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowLogoutConfirm(false);
+                  logout();
+                  navigate('/admin');
+                }}
+                className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-all"
+              >
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
