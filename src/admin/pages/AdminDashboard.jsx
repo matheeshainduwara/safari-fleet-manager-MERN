@@ -17,6 +17,8 @@ const statusColors = {
 export default function AdminDashboard() {
   const [galleryCount, setGalleryCount] = useState(null);
   const [bookings, setBookings] = useState([]);
+  const [packagesCount, setPackagesCount] = useState(null);
+  const [unreadMessagesCount, setUnreadMessagesCount] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selectedDateFilter, setSelectedDateFilter] = useState('All');
 
@@ -24,9 +26,11 @@ export default function AdminDashboard() {
     let isMounted = true;
     async function fetchDashboardData() {
       try {
-        const [galleryRes, bookingsRes] = await Promise.allSettled([
+        const [galleryRes, bookingsRes, packagesRes, messagesRes] = await Promise.allSettled([
           fetch('/api/gallery/count'),
           fetch('/api/bookings'),
+          fetch('/api/packages'),
+          fetch('/api/messages'),
         ]);
 
         if (isMounted && galleryRes.status === 'fulfilled' && galleryRes.value.ok) {
@@ -40,6 +44,20 @@ export default function AdminDashboard() {
           const bData = await bookingsRes.value.json();
           if (Array.isArray(bData)) {
             setBookings(bData);
+          }
+        }
+
+        if (isMounted && packagesRes.status === 'fulfilled' && packagesRes.value.ok) {
+          const pData = await packagesRes.value.json();
+          if (Array.isArray(pData)) {
+            setPackagesCount(pData.length);
+          }
+        }
+
+        if (isMounted && messagesRes.status === 'fulfilled' && messagesRes.value.ok) {
+          const mData = await messagesRes.value.json();
+          if (Array.isArray(mData)) {
+            setUnreadMessagesCount(mData.filter((m) => !m.read).length);
           }
         }
       } catch (err) {
@@ -72,8 +90,22 @@ export default function AdminDashboard() {
       icon: <FiImage className="w-4 h-4 text-emerald-700" />,
       href: '/admin/gallery',
     },
-    { label: 'Jeep Packages', value: '3', change: 'Active', up: true, icon: <FiCompass className="w-4 h-4 text-emerald-700" />, href: '/admin/jeeps' },
-    { label: 'New Messages', value: '7', change: 'Unread', up: false, icon: <FiMail className="w-4 h-4 text-amber-700" />, href: '/admin/messages' },
+    {
+      label: 'Jeep Packages',
+      value: loading ? '...' : String(packagesCount ?? 0),
+      change: loading ? 'Syncing' : 'Live',
+      up: true,
+      icon: <FiCompass className="w-4 h-4 text-emerald-700" />,
+      href: '/admin/jeeps',
+    },
+    {
+      label: 'New Messages',
+      value: loading ? '...' : String(unreadMessagesCount ?? 0),
+      change: loading ? 'Syncing' : 'Unread',
+      up: false,
+      icon: <FiMail className="w-4 h-4 text-amber-700" />,
+      href: '/admin/messages',
+    },
   ];
 
   return (

@@ -1,24 +1,54 @@
-import { useState } from 'react';
-
-const initialMessages = [
-  { id: 1, name: 'Liam Carter', email: 'liam@email.com', subject: 'Group Safari Inquiry', message: 'Hi, we are a group of 8 people planning to visit Yala in November. Do you have group rates for the full day safari?', time: '2026-09-29 14:32', read: false },
-  { id: 2, name: 'Priya Sharma', email: 'priya@email.com', subject: 'Photography Package', message: 'I am a wildlife photographer and would love to arrange a dedicated early morning drive. Is there a special photography-focused package?', time: '2026-09-29 11:15', read: false },
-  { id: 3, name: 'Daniel Müller', email: 'daniel@email.com', subject: 'Booking Confirmation', message: 'Can you confirm my booking for the morning game drive on October 10th for 2 guests?', time: '2026-09-28 18:44', read: true },
-  { id: 4, name: 'Sophie Nguyen', email: 'sophie@email.com', subject: 'Hotel Pickup', message: 'We are staying at Cinnamon Wild Yala. Do you offer pickup from there?', time: '2026-09-28 09:20', read: true },
-  { id: 5, name: 'Ravi Kumar', email: 'ravi@email.com', subject: 'Accessibility Question', message: 'My father uses a wheelchair. Is it possible to accommodate him on a jeep safari?', time: '2026-09-27 15:05', read: true },
-];
+import { useState, useEffect } from 'react';
 
 export default function AdminMessages() {
-  const [messages, setMessages] = useState(initialMessages);
+  const [messages, setMessages] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState(null);
 
-  const markRead = (id) => {
-    setMessages((prev) => prev.map((m) => m.id === id ? { ...m, read: true } : m));
+  useEffect(() => {
+    fetch('/api/messages')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setMessages(
+            data.map((m) => ({
+              id: m._id,
+              name: m.name,
+              email: m.email,
+              subject: m.subject || 'General Inquiry',
+              message: m.message,
+              time: m.createdAt
+                ? new Date(m.createdAt).toLocaleString([], {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })
+                : '',
+              read: Boolean(m.read),
+            }))
+          );
+        }
+      })
+      .catch((err) => console.error('Failed to fetch messages:', err))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const markRead = async (id) => {
+    setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, read: true } : m)));
+    try {
+      await fetch(`/api/messages/${id}/read`, { method: 'PATCH' });
+    } catch (err) {
+      console.warn('Failed to mark message as read:', err);
+    }
   };
 
   const handleSelect = (msg) => {
     setSelected(msg);
-    markRead(msg.id);
+    if (!msg.read) {
+      markRead(msg.id);
+    }
   };
 
   const unread = messages.filter((m) => !m.read).length;
