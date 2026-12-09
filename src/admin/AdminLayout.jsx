@@ -59,6 +59,7 @@ const navItems = [
 
 export default function AdminLayout() {
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
   const { user, logout } = useAuth();
 
@@ -75,12 +76,21 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="h-screen overflow-hidden bg-[#f0faf0] text-[#0d2b0d] flex font-sans">
+    <div className="h-screen overflow-hidden bg-[#f0faf0] text-[#0d2b0d] flex font-sans relative">
+
+      {/* Mobile Sidebar Backdrop */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 bg-black/40 backdrop-blur-xs z-40 md:hidden"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
 
       {/* Sidebar */}
-      <aside className={`relative flex flex-col transition-all duration-300 ease-in-out shrink-0
-        ${collapsed ? 'w-[72px]' : 'w-60'}
-        bg-white border-r border-emerald-200/70 shadow-sm`}>
+      <aside className={`fixed md:relative inset-y-0 left-0 z-50 flex flex-col transition-all duration-300 ease-in-out shrink-0
+        ${collapsed ? 'md:w-[72px]' : 'md:w-60'} w-64
+        ${mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+        bg-white border-r border-emerald-200/70 shadow-lg md:shadow-sm`}>
 
         {/* Logo */}
         <div className={`flex items-center gap-3 px-4 py-5 border-b border-emerald-200/70 ${collapsed ? 'justify-center' : ''}`}>
@@ -102,6 +112,7 @@ export default function AdminLayout() {
               key={item.to}
               to={item.to}
               end={item.end}
+              onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group relative
                 ${isActive
@@ -179,43 +190,21 @@ export default function AdminLayout() {
       </aside>
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-
-        {/* Top header */}
-        <header className="h-14 border-b border-emerald-200/70 bg-white/90 backdrop-blur-md flex items-center justify-between px-6 shrink-0">
-          <div className="flex items-center gap-2 text-sm text-[#4a7a4a]">
-            <svg className="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-            </svg>
-            <span className="text-emerald-800 font-semibold">Admin</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <a href="/" target="_blank" rel="noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 transition-all">
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-              View Site
-            </a>
-            <button
-              onClick={() => {
-                logout();
-                navigate('/admin');
-              }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-semibold hover:bg-red-100 transition-all"
-              title="Sign Out"
-            >
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-              </svg>
-              Sign Out
-            </button>
-          </div>
-        </header>
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
+        {/* Mobile floating menu button */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen(true)}
+          aria-label="Open menu"
+          className="md:hidden fixed top-4 right-4 z-30 p-2 rounded-xl bg-white border border-emerald-200 text-[#0d2b0d] shadow-md hover:bg-emerald-50 transition-colors"
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
 
         {/* Page content */}
-        <main className="flex-1 overflow-y-auto p-6 bg-[#f0faf0]">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#f0faf0]">
           <Outlet />
         </main>
       </div>

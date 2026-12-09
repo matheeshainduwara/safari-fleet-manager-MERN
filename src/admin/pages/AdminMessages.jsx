@@ -33,7 +33,7 @@ export default function AdminMessages() {
         </p>
       </div>
 
-      <div className="grid lg:grid-cols-5 gap-4 h-[calc(100vh-14rem)]">
+      <div className="grid lg:grid-cols-5 gap-4 lg:h-[calc(100vh-14rem)]">
         {/* Message list */}
         <div className="lg:col-span-2 bg-white border border-emerald-200/80 rounded-2xl overflow-hidden flex flex-col shadow-sm">
           <div className="px-4 py-3 border-b border-emerald-100 flex items-center justify-between bg-[#f0faf0]/60">

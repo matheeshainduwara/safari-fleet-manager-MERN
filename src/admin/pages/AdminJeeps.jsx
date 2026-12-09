@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 const initialPackages = [
   {
@@ -49,6 +49,7 @@ export default function AdminJeeps() {
   const [editId, setEditId] = useState(null);
   const [form, setForm] = useState(emptyForm);
   const [deleteId, setDeleteId] = useState(null);
+  const formRef = useRef(null);
 
   useEffect(() => {
     fetch('/api/packages')
@@ -75,6 +76,9 @@ export default function AdminJeeps() {
     });
     setEditId(pkg._id || pkg.id);
     setShowForm(true);
+    setTimeout(() => {
+      formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
   };
 
   const handleSave = async (e) => {
@@ -167,8 +171,8 @@ export default function AdminJeeps() {
 
       {/* Form */}
       {showForm && (
-        <div className="bg-[#0f1712] border border-emerald-500/20 rounded-2xl p-6">
-          <h2 className="text-sm font-semibold text-white mb-5">{editId ? 'Edit Package' : 'New Package'}</h2>
+        <div ref={formRef} className="bg-white border border-emerald-200 rounded-2xl p-6 shadow-sm">
+          <h2 className="text-sm font-semibold text-[#0d2b0d] mb-5">{editId ? 'Edit Package' : 'New Package'}</h2>
           <form onSubmit={handleSave} className="grid sm:grid-cols-2 gap-5">
             {[
               { key: 'name', label: 'Package Name', placeholder: 'e.g. Morning Game Drive', required: true },
@@ -177,51 +181,51 @@ export default function AdminJeeps() {
               { key: 'badge', label: 'Badge (optional)', placeholder: 'e.g. Most Popular' },
             ].map(({ key, label, placeholder, required }) => (
               <div key={key} className="space-y-1">
-                <label className="text-xs text-neutral-400 font-medium uppercase tracking-wider">{label}</label>
+                <label className="text-xs text-[#4a7a4a] font-semibold uppercase tracking-wider">{label}</label>
                 <input
                   required={required}
                   value={form[key]}
                   onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
                   placeholder={placeholder}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-neutral-600 outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-all"
+                  className="w-full bg-[#f0faf0]/70 border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-[#0d2b0d] placeholder-neutral-400 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 transition-all"
                 />
               </div>
             ))}
 
             <div className="sm:col-span-2 space-y-1">
-              <label className="text-xs text-neutral-400 font-medium uppercase tracking-wider">Description *</label>
+              <label className="text-xs text-[#4a7a4a] font-semibold uppercase tracking-wider">Description *</label>
               <textarea
                 required rows={3} value={form.description}
                 onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                 placeholder="Describe this safari package..."
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-neutral-600 outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-all resize-none"
+                className="w-full bg-[#f0faf0]/70 border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-[#0d2b0d] placeholder-neutral-400 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 transition-all resize-none"
               />
             </div>
 
             <div className="sm:col-span-2 space-y-1">
-              <label className="text-xs text-neutral-400 font-medium uppercase tracking-wider">Features (one per line) *</label>
+              <label className="text-xs text-[#4a7a4a] font-semibold uppercase tracking-wider">Features (one per line) *</label>
               <textarea
                 required rows={4} value={form.features}
                 onChange={(e) => setForm((f) => ({ ...f, features: e.target.value }))}
                 placeholder={"5:30 AM – 9:30 AM\nMax 6 passengers\nBottled water included"}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-neutral-600 outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-all resize-none font-mono"
+                className="w-full bg-[#f0faf0]/70 border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-[#0d2b0d] placeholder-neutral-400 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 transition-all resize-none font-mono"
               />
             </div>
 
             <div className="sm:col-span-2 flex items-center gap-3">
               <label className="relative w-10 h-5 cursor-pointer">
                 <input type="checkbox" className="sr-only" checked={form.active} onChange={(e) => setForm((f) => ({ ...f, active: e.target.checked }))} />
-                <div className={`w-10 h-5 rounded-full transition-colors ${form.active ? 'bg-emerald-500' : 'bg-white/10'}`} />
+                <div className={`w-10 h-5 rounded-full transition-colors ${form.active ? 'bg-emerald-600' : 'bg-neutral-300'}`} />
                 <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all ${form.active ? 'left-[1.375rem]' : 'left-0.5'}`} />
               </label>
-              <span className="text-sm text-neutral-300">Active (visible on site)</span>
+              <span className="text-sm text-[#0d2b0d]">Active (visible on site)</span>
             </div>
 
-            <div className="sm:col-span-2 flex gap-3 justify-end pt-2 border-t border-white/5">
+            <div className="sm:col-span-2 flex gap-3 justify-end pt-2 border-t border-emerald-100">
               <button type="button" onClick={() => setShowForm(false)}
-                className="px-5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-400 hover:text-white text-sm font-medium border border-white/5 transition-all">Cancel</button>
+                className="px-5 py-2 rounded-xl bg-[#f0faf0] hover:bg-emerald-100 text-[#0d2b0d] text-sm font-medium border border-emerald-200 transition-all">Cancel</button>
               <button type="submit"
-                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-all hover:shadow-[0_0_15px_rgba(52,211,153,0.3)]">
+                className="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition-all shadow-sm">
                 {editId ? 'Save Changes' : 'Add Package'}
               </button>
             </div>
@@ -283,18 +287,18 @@ export default function AdminJeeps() {
 
       {/* Delete confirm modal */}
       {deleteId && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setDeleteId(null)}>
-          <div className="bg-[#0f1712] border border-white/10 rounded-2xl p-6 max-w-sm w-full shadow-2xl" onClick={(e) => e.stopPropagation()}>
-            <div className="w-12 h-12 bg-red-500/10 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <svg className="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setDeleteId(null)}>
+          <div className="bg-white border border-emerald-200 rounded-2xl p-6 max-w-sm w-full shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="w-12 h-12 bg-red-50 border border-red-200 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
               </svg>
             </div>
-            <h3 className="text-white font-bold text-center mb-2">Delete Package?</h3>
-            <p className="text-neutral-400 text-sm text-center mb-6">This will permanently remove the package.</p>
+            <h3 className="text-[#0d2b0d] font-bold text-center mb-2">Delete Package?</h3>
+            <p className="text-[#4a7a4a] text-sm text-center mb-6">This will permanently remove the package.</p>
             <div className="flex gap-3">
-              <button onClick={() => setDeleteId(null)} className="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 text-sm font-medium border border-white/5 transition-all">Cancel</button>
-              <button onClick={() => handleDelete(deleteId)} className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition-all">Delete</button>
+              <button onClick={() => setDeleteId(null)} className="flex-1 py-2.5 rounded-xl bg-[#f0faf0] hover:bg-emerald-100 text-[#0d2b0d] text-sm font-medium border border-emerald-200 transition-all">Cancel</button>
+              <button onClick={() => handleDelete(deleteId)} className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-all">Delete</button>
             </div>
           </div>
         </div>

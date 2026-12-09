@@ -350,24 +350,24 @@ export default function AdminGallery() {
 
       {/* Add New Image Form Modal / Drawer */}
       {showForm && (
-        <div className="bg-[#0f1712] border border-emerald-500/25 rounded-2xl p-5 sm:p-6 shadow-2xl relative">
-          <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/5">
+        <div className="bg-white border border-emerald-200 rounded-2xl p-5 sm:p-6 shadow-sm relative">
+          <div className="flex items-center justify-between mb-5 pb-3 border-b border-emerald-100">
             <div>
-              <h2 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                <FiImage className="w-4 h-4 text-emerald-400" />
+              <h2 className="text-sm sm:text-base font-bold text-[#0d2b0d] flex items-center gap-2">
+                <FiImage className="w-4 h-4 text-emerald-700" />
                 <span>Add New Image</span>
               </h2>
-              <p className="text-xs text-neutral-400 mt-0.5">
+              <p className="text-xs text-[#4a7a4a] mt-0.5">
                 Upload image file or provide direct image URL
               </p>
             </div>
 
             {/* Mode Toggle */}
-            <div className="flex rounded-lg bg-black/40 p-1 border border-white/10 text-xs">
+            <div className="flex rounded-lg bg-[#f0faf0] p-1 border border-emerald-200 text-xs">
               <button
                 type="button"
                 onClick={() => setUploadMode('file')}
-                className={`px-3 py-1 rounded-md transition-all flex items-center gap-1.5 ${uploadMode === 'file' ? 'bg-emerald-600 text-white font-medium shadow-sm' : 'text-neutral-400 hover:text-white'
+                className={`px-3 py-1 rounded-md transition-all flex items-center gap-1.5 ${uploadMode === 'file' ? 'bg-emerald-700 text-white font-medium shadow-sm' : 'text-[#4a7a4a] hover:text-[#0d2b0d]'
                   }`}
               >
                 <FiUploadCloud className="w-3.5 h-3.5" />
@@ -376,7 +376,7 @@ export default function AdminGallery() {
               <button
                 type="button"
                 onClick={() => setUploadMode('url')}
-                className={`px-3 py-1 rounded-md transition-all flex items-center gap-1.5 ${uploadMode === 'url' ? 'bg-emerald-600 text-white font-medium shadow-sm' : 'text-neutral-400 hover:text-white'
+                className={`px-3 py-1 rounded-md transition-all flex items-center gap-1.5 ${uploadMode === 'url' ? 'bg-emerald-700 text-white font-medium shadow-sm' : 'text-[#4a7a4a] hover:text-[#0d2b0d]'
                   }`}
               >
                 <FiLink className="w-3.5 h-3.5" />
@@ -390,7 +390,7 @@ export default function AdminGallery() {
             <div className="sm:row-span-3 flex flex-col justify-between">
               {uploadMode === 'file' ? (
                 <label
-                  className={`flex flex-col items-center justify-center border-2 border-dashed rounded-2xl cursor-pointer transition-all min-h-[220px] h-full relative overflow-hidden ${form.preview ? 'border-emerald-500/50 bg-black/30' : 'border-white/15 hover:border-emerald-500/40 bg-white/[0.02]'
+                  className={`flex flex-col items-center justify-center border-2 border-dashed rounded-2xl cursor-pointer transition-all min-h-[220px] h-full relative overflow-hidden ${form.preview ? 'border-emerald-500 bg-emerald-50' : 'border-emerald-300 hover:border-emerald-500 bg-[#f0faf0]/60'
                     }`}
                 >
                   {form.preview ? (
@@ -403,11 +403,11 @@ export default function AdminGallery() {
                     </div>
                   ) : (
                     <div className="flex flex-col items-center gap-2.5 p-6 text-center">
-                      <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                      <div className="w-12 h-12 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-700">
                         <FiUploadCloud className="w-6 h-6" />
                       </div>
-                      <p className="text-xs font-semibold text-white">Click or drag image to upload</p>
-                      <p className="text-[10px] text-neutral-400">Supports JPG, PNG, WEBP (Max 10MB) · Auto-converts to WebP</p>
+                      <p className="text-xs font-semibold text-[#0d2b0d]">Click or drag image to upload</p>
+                      <p className="text-[10px] text-[#4a7a4a]">Supports JPG, PNG, WEBP (Max 10MB) · Auto-converts to WebP</p>
                     </div>
                   )}
                   <input type="file" accept="image/*" className="hidden" onChange={handleFile} />
@@ -415,7 +415,7 @@ export default function AdminGallery() {
               ) : (
                 <div className="space-y-3 flex flex-col justify-between h-full">
                   <div className="space-y-1.5">
-                    <label className="text-xs text-neutral-300 font-semibold uppercase tracking-wider">
+                    <label className="text-xs text-[#4a7a4a] font-semibold uppercase tracking-wider">
                       Image Direct Link *
                     </label>
                     <input
@@ -423,11 +423,11 @@ export default function AdminGallery() {
                       value={form.imageUrl}
                       onChange={(e) => setForm((f) => ({ ...f, imageUrl: e.target.value }))}
                       placeholder="https://images.unsplash.com/..."
-                      className="w-full bg-[#090d0b] border border-white/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-neutral-500 outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all"
+                      className="w-full bg-[#f0faf0]/70 border border-emerald-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#0d2b0d] placeholder-neutral-400 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 transition-all"
                     />
                   </div>
 
-                  <div className="h-44 rounded-xl border border-white/10 bg-[#090d0b] flex items-center justify-center overflow-hidden">
+                  <div className="h-44 rounded-xl border border-emerald-200 bg-[#f0faf0]/70 flex items-center justify-center overflow-hidden">
                     {form.imageUrl ? (
                       <img
                         src={form.imageUrl}
@@ -436,8 +436,8 @@ export default function AdminGallery() {
                         onError={() => setError('Invalid image URL or image failed to load')}
                       />
                     ) : (
-                      <div className="text-center text-neutral-500 text-xs flex flex-col items-center gap-1.5">
-                        <FiImage className="w-5 h-5 text-neutral-600" />
+                      <div className="text-center text-[#4a7a4a] text-xs flex flex-col items-center gap-1.5">
+                        <FiImage className="w-5 h-5 text-[#6b9e6b]" />
                         <span>Image preview will appear here</span>
                       </div>
                     )}
@@ -448,25 +448,25 @@ export default function AdminGallery() {
 
             {/* Right Column: Metadata Fields */}
             <div className="space-y-1">
-              <label className="text-[11px] text-neutral-300 font-semibold uppercase tracking-wider">Title *</label>
+              <label className="text-[11px] text-[#4a7a4a] font-semibold uppercase tracking-wider">Title *</label>
               <input
                 required
                 value={form.title}
                 onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
                 placeholder="e.g. Sri Lankan Leopard at Sunset"
-                className="w-full bg-[#090d0b] border border-white/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-neutral-500 outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all"
+                className="w-full bg-[#f0faf0]/70 border border-emerald-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#0d2b0d] placeholder-neutral-400 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 transition-all"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] text-neutral-300 font-semibold uppercase tracking-wider">Category Tag</label>
+              <label className="text-[11px] text-[#4a7a4a] font-semibold uppercase tracking-wider">Category Tag</label>
               <select
                 value={form.tag}
                 onChange={(e) => setForm((f) => ({ ...f, tag: e.target.value }))}
-                className="w-full bg-[#090d0b] border border-white/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all"
+                className="w-full bg-[#f0faf0]/70 border border-emerald-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#0d2b0d] outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 transition-all"
               >
                 {TAGS.filter((t) => t !== 'All').map((t) => (
-                  <option key={t} value={t}>
+                  <option key={t} value={t} className="bg-white text-[#0d2b0d]">
                     {t}
                   </option>
                 ))}
@@ -474,27 +474,27 @@ export default function AdminGallery() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] text-neutral-300 font-semibold uppercase tracking-wider">
+              <label className="text-[11px] text-[#4a7a4a] font-semibold uppercase tracking-wider">
                 Location / Caption
               </label>
               <input
                 value={form.desc}
                 onChange={(e) => setForm((f) => ({ ...f, desc: e.target.value }))}
                 placeholder="e.g. Yala National Park, Block 1"
-                className="w-full bg-[#090d0b] border border-white/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-neutral-500 outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all"
+                className="w-full bg-[#f0faf0]/70 border border-emerald-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#0d2b0d] placeholder-neutral-400 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 transition-all"
               />
             </div>
 
             {/* Upload Progress Bar if active */}
             {uploading && uploadProgress > 0 && (
               <div className="sm:col-span-2 space-y-1.5">
-                <div className="flex justify-between text-[11px] text-neutral-400">
+                <div className="flex justify-between text-[11px] text-[#4a7a4a]">
                   <span>Uploading to Cloud Storage...</span>
-                  <span className="font-mono text-emerald-400">{uploadProgress}%</span>
+                  <span className="font-mono text-emerald-700 font-semibold">{uploadProgress}%</span>
                 </div>
-                <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <div className="w-full h-1.5 bg-emerald-100 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-emerald-500 transition-all duration-300"
+                    className="h-full bg-emerald-600 transition-all duration-300"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -502,18 +502,18 @@ export default function AdminGallery() {
             )}
 
             {/* Actions */}
-            <div className="sm:col-span-2 flex gap-3 justify-end pt-3 border-t border-white/5">
+            <div className="sm:col-span-2 flex gap-3 justify-end pt-3 border-t border-emerald-100">
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white text-xs sm:text-sm font-medium transition-all border border-white/5"
+                className="px-5 py-2.5 rounded-xl bg-[#f0faf0] hover:bg-emerald-100 text-[#0d2b0d] text-xs sm:text-sm font-medium transition-all border border-emerald-200"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={uploading}
-                className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_0_20px_rgba(52,211,153,0.3)] flex items-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm flex items-center gap-2"
               >
                 {uploading ? (
                   <>
