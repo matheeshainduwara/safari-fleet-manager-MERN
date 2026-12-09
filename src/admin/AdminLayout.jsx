@@ -75,7 +75,7 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f0faf0] text-[#0d2b0d] flex font-sans">
+    <div className="h-screen overflow-hidden bg-[#f0faf0] text-[#0d2b0d] flex font-sans">
 
       {/* Sidebar */}
       <aside className={`relative flex flex-col transition-all duration-300 ease-in-out shrink-0

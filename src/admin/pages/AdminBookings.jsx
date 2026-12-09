@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 
 const STATUS_COLORS = {
-  Confirmed: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/20',
-  Pending: 'bg-amber-500/15 text-amber-400 border-amber-500/20',
-  Cancelled: 'bg-red-500/15 text-red-400 border-red-500/20',
+  Confirmed: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  Pending: 'bg-amber-50 text-amber-700 border-amber-200',
+  Cancelled: 'bg-red-50 text-red-700 border-red-200',
 };
 
 export default function AdminBookings() {
@@ -72,8 +72,8 @@ export default function AdminBookings() {
     <div className="space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">Safari Jeep Bookings</h1>
-          <p className="text-sm text-neutral-500 mt-1">
+          <h1 className="text-2xl font-bold text-[#0d2b0d] tracking-tight">Safari Jeep Bookings</h1>
+          <p className="text-sm text-[#4a7a4a] mt-1">
             {filteredBookings.length} of {bookings.length} reservations recorded
           </p>
         </div>
@@ -81,19 +81,19 @@ export default function AdminBookings() {
         {/* Filters: Dropdown to select date + Status buttons */}
         <div className="flex flex-wrap items-center gap-3">
           {/* Date Selection Dropdown */}
-          <div className="flex items-center gap-2 bg-[#0e1612] border border-white/10 rounded-xl px-3 py-1.5 shadow-sm">
-            <span className="text-xs text-neutral-400 font-medium whitespace-nowrap">📅 Safari Date:</span>
+          <div className="flex items-center gap-2 bg-white border border-emerald-200 rounded-xl px-3 py-1.5 shadow-sm">
+            <span className="text-xs text-[#4a7a4a] font-medium whitespace-nowrap">📅 Safari Date:</span>
             <select
               id="admin-date-dropdown"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="bg-transparent text-xs font-semibold text-emerald-400 outline-none cursor-pointer pr-2"
+              className="bg-transparent text-xs font-semibold text-emerald-700 outline-none cursor-pointer pr-2"
             >
-              <option value="All" className="bg-[#0e1612] text-white">
+              <option value="All" className="bg-white text-[#0d2b0d]">
                 All Dates ({bookings.length})
               </option>
               {availableDates.map((date) => (
-                <option key={date} value={date} className="bg-[#0e1612] text-white">
+                <option key={date} value={date} className="bg-white text-[#0d2b0d]">
                   {date} ({bookings.filter((b) => b.date === date).length} bookings)
                 </option>
               ))}
@@ -108,8 +108,8 @@ export default function AdminBookings() {
                 onClick={() => setFilter(s)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
                   filter === s
-                    ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/20'
-                    : 'bg-white/5 text-neutral-400 border-white/5 hover:bg-white/10 hover:text-white'
+                    ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm'
+                    : 'bg-white text-[#4a7a4a] border-emerald-200 hover:bg-emerald-50 hover:text-[#0d2b0d]'
                 }`}
               >
                 {s}
@@ -119,19 +119,19 @@ export default function AdminBookings() {
         </div>
       </div>
 
-      <div className="bg-[#0f1712] border border-white/5 rounded-2xl overflow-hidden shadow-xl">
+      <div className="bg-white border border-emerald-200/80 rounded-2xl overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-sm min-w-[850px]">
             <thead>
-              <tr className="border-b border-white/5 bg-white/[0.02]">
+              <tr className="border-b border-emerald-100 bg-[#f0faf0]/60">
                 {['ID', 'Customer', 'Assigned Jeep', 'Safari Day & Slot', 'Guests', 'Status', 'Actions'].map((h) => (
-                  <th key={h} className="text-left px-5 py-3.5 text-xs font-semibold text-neutral-400 uppercase tracking-wider whitespace-nowrap">
+                  <th key={h} className="text-left px-5 py-3.5 text-xs font-semibold text-[#4a7a4a] uppercase tracking-wider whitespace-nowrap">
                     {h}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-emerald-100">
               {loading ? (
                 <tr>
                   <td colSpan={7} className="px-5 py-10 text-center text-xs text-neutral-500">
@@ -146,29 +146,29 @@ export default function AdminBookings() {
                 </tr>
               ) : (
                 filteredBookings.map((b) => (
-                <tr key={b.id} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="px-5 py-4 font-mono text-xs text-neutral-500">{b.id}</td>
+                <tr key={b.id} className="hover:bg-[#f0faf0]/50 transition-colors">
+                  <td className="px-5 py-4 font-mono text-xs text-[#4a7a4a]">{b.id}</td>
                   <td className="px-5 py-4">
-                    <p className="font-semibold text-white">{b.name}</p>
-                    <p className="text-[11px] text-neutral-400 mt-0.5">{b.email}</p>
-                    {b.phone && <p className="text-[11px] text-emerald-400/90">{b.phone}</p>}
+                    <p className="font-semibold text-[#0d2b0d]">{b.name}</p>
+                    <p className="text-[11px] text-[#4a7a4a] mt-0.5">{b.email}</p>
+                    {b.phone && <p className="text-[11px] text-emerald-700 font-medium">{b.phone}</p>}
                   </td>
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-2">
                       <span className="text-base">🚙</span>
                       <div>
-                        <p className="font-medium text-emerald-300 text-xs">{b.package || b.jeep}</p>
+                        <p className="font-medium text-emerald-700 text-xs">{b.package || b.jeep}</p>
                         {b.totalAmount > 0 && (
-                          <p className="text-[10px] text-neutral-400">LKR {b.totalAmount.toLocaleString()}</p>
+                          <p className="text-[10px] text-[#4a7a4a]">LKR {b.totalAmount.toLocaleString()}</p>
                         )}
                       </div>
                     </div>
                   </td>
                   <td className="px-5 py-4 whitespace-nowrap">
-                    <p className="text-neutral-200 font-medium text-xs">📅 {b.date}</p>
-                    <p className="text-[11px] text-neutral-400 mt-0.5">⏰ {b.timeSlot}</p>
+                    <p className="text-[#0d2b0d] font-medium text-xs">📅 {b.date}</p>
+                    <p className="text-[11px] text-[#4a7a4a] mt-0.5">⏰ {b.timeSlot}</p>
                   </td>
-                  <td className="px-5 py-4 text-neutral-300 text-center font-medium">
+                  <td className="px-5 py-4 text-[#0d2b0d] text-center font-medium">
                     {b.guests}
                   </td>
                   <td className="px-5 py-4">
@@ -181,14 +181,14 @@ export default function AdminBookings() {
                       {b.status !== 'Confirmed' && (
                         <button
                           onClick={() => handleStatusChange(b.id, 'Confirmed', b._id)}
-                          className="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-400 text-xs font-medium transition-all"
+                          className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-medium transition-all"
                         >
                           Confirm
                         </button>
                       )}
                       <button
                         onClick={() => setSelectedBooking(b)}
-                        className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/5 text-neutral-300 text-xs font-medium transition-all"
+                        className="px-2.5 py-1 rounded-lg bg-[#f0faf0] hover:bg-emerald-100 border border-emerald-200 text-[#0d2b0d] text-xs font-medium transition-all"
                       >
                         Details
                       </button>
@@ -204,38 +204,38 @@ export default function AdminBookings() {
 
       {/* Details Modal */}
       {selectedBooking && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0e1612] border border-white/10 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
-            <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-emerald-200 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+            <div className="flex items-center justify-between pb-4 mb-4 border-b border-emerald-100">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">{selectedBooking.id}</span>
-                <h3 className="text-lg font-bold text-white">Booking Overview</h3>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 font-semibold">{selectedBooking.id}</span>
+                <h3 className="text-lg font-bold text-[#0d2b0d]">Booking Overview</h3>
               </div>
               <button
                 onClick={() => setSelectedBooking(null)}
-                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-neutral-400 hover:text-white"
+                className="w-8 h-8 rounded-full bg-[#f0faf0] hover:bg-emerald-100 flex items-center justify-center text-[#4a7a4a] hover:text-[#0d2b0d]"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-4 text-sm">
-              <div className="grid grid-cols-2 gap-3 bg-white/5 p-4 rounded-2xl">
+              <div className="grid grid-cols-2 gap-3 bg-[#f0faf0] border border-emerald-200/70 p-4 rounded-2xl">
                 <div>
-                  <span className="text-xs text-neutral-400 block">Safari Date</span>
-                  <strong className="text-white">📅 {selectedBooking.date}</strong>
+                  <span className="text-xs text-[#4a7a4a] block">Safari Date</span>
+                  <strong className="text-[#0d2b0d]">📅 {selectedBooking.date}</strong>
                 </div>
                 <div>
-                  <span className="text-xs text-neutral-400 block">Session</span>
-                  <strong className="text-white">⏰ {selectedBooking.timeSlot}</strong>
+                  <span className="text-xs text-[#4a7a4a] block">Session</span>
+                  <strong className="text-[#0d2b0d]">⏰ {selectedBooking.timeSlot}</strong>
                 </div>
-                <div className="pt-2 border-t border-white/5">
-                  <span className="text-xs text-neutral-400 block">Selected Package</span>
-                  <strong className="text-emerald-400">🚙 {selectedBooking.package || selectedBooking.jeep}</strong>
+                <div className="pt-2 border-t border-emerald-200/70">
+                  <span className="text-xs text-[#4a7a4a] block">Selected Package</span>
+                  <strong className="text-emerald-700">🚙 {selectedBooking.package || selectedBooking.jeep}</strong>
                 </div>
-                <div className="pt-2 border-t border-white/5">
-                  <span className="text-xs text-neutral-400 block">Total Amount</span>
-                  <strong className="text-white">
+                <div className="pt-2 border-t border-emerald-200/70">
+                  <span className="text-xs text-[#4a7a4a] block">Total Amount</span>
+                  <strong className="text-[#0d2b0d]">
                     {selectedBooking.totalAmount > 0
                       ? `LKR ${selectedBooking.totalAmount.toLocaleString()}`
                       : '—'}
@@ -244,25 +244,25 @@ export default function AdminBookings() {
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-xs text-neutral-400 block">Customer Information</span>
-                <p className="text-white font-medium">{selectedBooking.name}</p>
-                <p className="text-xs text-neutral-400">Email: {selectedBooking.email}</p>
-                <p className="text-xs text-neutral-400">Phone: {selectedBooking.phone || 'Not provided'}</p>
-                <p className="text-xs text-neutral-400">Party Size: {selectedBooking.guests} Guests</p>
-                <p className="text-xs text-neutral-400">Hotel Pickup: {selectedBooking.hotel || 'None specified'}</p>
+                <span className="text-xs text-[#4a7a4a] block">Customer Information</span>
+                <p className="text-[#0d2b0d] font-semibold">{selectedBooking.name}</p>
+                <p className="text-xs text-[#4a7a4a]">Email: {selectedBooking.email}</p>
+                <p className="text-xs text-[#4a7a4a]">Phone: {selectedBooking.phone || 'Not provided'}</p>
+                <p className="text-xs text-[#4a7a4a]">Party Size: {selectedBooking.guests} Guests</p>
+                <p className="text-xs text-[#4a7a4a]">Hotel Pickup: {selectedBooking.hotel || 'None specified'}</p>
                 {selectedBooking.message && (
-                  <div className="mt-2 p-3 bg-black/40 rounded-xl border border-white/5">
-                    <span className="text-[11px] text-neutral-500 block">Special Requests:</span>
-                    <p className="text-xs text-neutral-300 italic">{selectedBooking.message}</p>
+                  <div className="mt-2 p-3 bg-[#f0faf0] rounded-xl border border-emerald-200/70">
+                    <span className="text-[11px] text-[#4a7a4a] block">Special Requests:</span>
+                    <p className="text-xs text-[#0d2b0d] italic">{selectedBooking.message}</p>
                   </div>
                 )}
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-white/10 flex justify-end gap-3">
+            <div className="mt-6 pt-4 border-t border-emerald-100 flex justify-end gap-3">
               <button
                 onClick={() => setSelectedBooking(null)}
-                className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition-all"
+                className="px-4 py-2 rounded-xl bg-[#f0faf0] hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold text-[#0d2b0d] transition-all"
               >
                 Close
               </button>
@@ -272,7 +272,7 @@ export default function AdminBookings() {
                     handleStatusChange(selectedBooking.id, 'Confirmed', selectedBooking._id);
                     setSelectedBooking(null);
                   }}
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-all shadow-lg"
+                  className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-xs font-semibold text-white transition-all shadow-sm"
                 >
                   Confirm Reservation
                 </button>

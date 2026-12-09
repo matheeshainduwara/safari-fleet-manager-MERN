@@ -256,13 +256,13 @@ export default function AdminGallery() {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2.5">
+          <h1 className="text-2xl font-bold text-[#0d2b0d] tracking-tight flex items-center gap-2.5">
             <span>Gallery Management</span>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-medium">
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
               Live
             </span>
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-400 mt-1">
+          <p className="text-xs sm:text-sm text-[#4a7a4a] mt-1">
             {images.length} images stored in the portal
           </p>
         </div>
@@ -271,10 +271,10 @@ export default function AdminGallery() {
           <button
             onClick={fetchImages}
             disabled={loading}
-            className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-400 hover:text-white transition-all border border-white/5"
+            className="p-2.5 rounded-xl bg-white hover:bg-emerald-50 text-[#4a7a4a] hover:text-[#0d2b0d] transition-all border border-emerald-200 shadow-sm"
             title="Refresh from MongoDB"
           >
-            <FiRefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-emerald-400' : ''}`} />
+            <FiRefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-emerald-700' : ''}`} />
           </button>
 
           <button
@@ -282,7 +282,7 @@ export default function AdminGallery() {
               setShowForm(!showForm);
               setError('');
             }}
-            className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:shadow-[0_0_25px_rgba(52,211,153,0.5)] active:scale-95"
+            className="flex items-center gap-2 px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-sm active:scale-95"
           >
             {showForm ? <FiX className="w-4 h-4" /> : <FiPlus className="w-4 h-4" />}
             <span>{showForm ? 'Close Form' : 'Add New Image'}</span>
@@ -291,25 +291,25 @@ export default function AdminGallery() {
       </div>
 
       {/* Hero Slideshow Quick Info Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-[#0f1712] border border-emerald-500/20 shadow-lg">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-emerald-200/80 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0 font-bold text-base">
-            <FiStar className="w-5 h-5 text-emerald-400" />
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0 font-bold text-base">
+            <FiStar className="w-5 h-5 text-emerald-700" />
           </div>
           <div>
-            <p className="text-xs sm:text-sm font-semibold text-white flex items-center gap-2">
+            <p className="text-xs sm:text-sm font-semibold text-[#0d2b0d] flex items-center gap-2">
               <span>Homepage Hero Slideshow</span>
               <span
                 className={`text-[11px] font-mono px-2 py-0.5 rounded-full border ${
                   heroCount === 3
-                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                    : 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : 'bg-amber-50 text-amber-700 border-amber-200'
                 }`}
               >
                 {heroCount} / 3 selected
               </span>
             </p>
-            <p className="text-[11px] text-neutral-400 mt-0.5">
+            <p className="text-[11px] text-[#4a7a4a] mt-0.5">
               Click the checkmark button on any photo to toggle it for the homepage 3-card slideshow (maximum 3 photos).
             </p>
           </div>
@@ -318,10 +318,10 @@ export default function AdminGallery() {
         <button
           type="button"
           onClick={() => setSelectedTag((prev) => (prev === 'Hero Slides' ? 'All' : 'Hero Slides'))}
-          className={`text-xs px-3.5 py-2 rounded-xl font-medium border transition-all shrink-0 ${
+          className={`text-xs px-3.5 py-2 rounded-xl font-semibold border transition-all shrink-0 ${
             selectedTag === 'Hero Slides'
-              ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
-              : 'bg-white/5 hover:bg-white/10 text-emerald-400 border-emerald-500/20'
+              ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm'
+              : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
           }`}
         >
           {selectedTag === 'Hero Slides' ? 'Show All Photos' : 'Filter Selected (Hero)'}
@@ -530,16 +530,16 @@ export default function AdminGallery() {
       )}
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-3 rounded-2xl bg-[#0f1712] border border-white/5">
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-3 rounded-2xl bg-white border border-emerald-200/80 shadow-sm">
         {/* Search */}
         <div className="relative flex-1 max-w-md">
-          <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" />
+          <FiSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6b9e6b]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by title or location..."
-            className="w-full bg-[#080d0a] border border-white/10 rounded-xl pl-9 pr-3.5 py-2 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-emerald-400 transition-all"
+            className="w-full bg-[#f0faf0]/70 border border-emerald-200 rounded-xl pl-9 pr-3.5 py-2 text-xs sm:text-sm text-[#0d2b0d] placeholder-neutral-400 focus:outline-none focus:border-emerald-500 transition-all"
           />
         </div>
 
@@ -550,8 +550,8 @@ export default function AdminGallery() {
               key={tag}
               onClick={() => setSelectedTag(tag)}
               className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all ${selectedTag === tag
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'bg-white/5 text-neutral-400 hover:text-white hover:bg-white/10'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'bg-emerald-50 text-[#4a7a4a] hover:text-[#0d2b0d] hover:bg-emerald-100'
                 }`}
             >
               {tag}
@@ -585,14 +585,14 @@ export default function AdminGallery() {
             return (
               <div
                 key={id}
-                className={`group relative bg-[#0f1712] border rounded-2xl overflow-hidden transition-all flex flex-col justify-between shadow-lg ${
+                className={`group relative bg-white border rounded-2xl overflow-hidden transition-all flex flex-col justify-between shadow-sm ${
                   img.featuredInHero
-                    ? 'border-emerald-500/50 ring-2 ring-emerald-500/40 shadow-emerald-950/40'
-                    : 'border-white/10 hover:border-emerald-500/40'
+                    ? 'border-emerald-500 ring-2 ring-emerald-500/30 shadow-md'
+                    : 'border-emerald-200/80 hover:border-emerald-400'
                 }`}
               >
                 {/* Image Container */}
-                <div className="aspect-square w-full overflow-hidden relative bg-[#080d0a]">
+                <div className="aspect-square w-full overflow-hidden relative bg-emerald-50">
                   <img
                     src={src}
                     alt={img.title}
@@ -636,17 +636,17 @@ export default function AdminGallery() {
 
                 {/* Metadata */}
                 <div className="p-3.5 space-y-1">
-                  <p className="text-xs font-semibold text-white truncate" title={img.title}>
+                  <p className="text-xs font-semibold text-[#0d2b0d] truncate" title={img.title}>
                     {img.title}
                   </p>
-                  <p className="text-[11px] text-neutral-400 truncate" title={img.desc}>
+                  <p className="text-[11px] text-[#4a7a4a] truncate" title={img.desc}>
                     {img.desc || 'Yala National Park'}
                   </p>
                   <div className="flex items-center justify-between pt-1">
-                    <span className="text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full font-medium">
+                    <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-medium">
                       {img.tag || 'Other'}
                     </span>
-                    <span className="text-[9px] font-mono text-neutral-500">
+                    <span className="text-[9px] font-mono text-[#4a7a4a]">
                       {img.createdAt ? new Date(img.createdAt).toLocaleDateString() : 'Active'}
                     </span>
                   </div>
