@@ -9,6 +9,7 @@ import AdminGallery from './admin/pages/AdminGallery.jsx';
 import AdminJeeps from './admin/pages/AdminJeeps.jsx';
 import AdminBookings from './admin/pages/AdminBookings.jsx';
 import AdminMessages from './admin/pages/AdminMessages.jsx';
+import AdminUsers from './admin/pages/AdminUsers.jsx';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 
@@ -28,6 +29,7 @@ createRoot(document.getElementById('root')).render(
               <Route path="jeeps" element={<AdminJeeps />} />
               <Route path="bookings" element={<AdminBookings />} />
               <Route path="messages" element={<AdminMessages />} />
+              <Route path="users" element={<AdminUsers />} />
             </Route>
           </Routes>
         </BrowserRouter>

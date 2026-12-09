@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { FiCalendar, FiImage, FiCompass, FiMail } from 'react-icons/fi';
+import { FiCalendar, FiImage, FiCompass, FiMail, FiUsers } from 'react-icons/fi';
 
 const recentBookings = [
   { name: 'James Perera', package: 'Full Day Safari', date: '2026-10-02', guests: 4, status: 'Confirmed' },
@@ -19,6 +19,7 @@ export default function AdminDashboard() {
   const [bookings, setBookings] = useState([]);
   const [packagesCount, setPackagesCount] = useState(null);
   const [unreadMessagesCount, setUnreadMessagesCount] = useState(null);
+  const [usersCount, setUsersCount] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selectedDateFilter, setSelectedDateFilter] = useState('All');
 
@@ -26,11 +27,12 @@ export default function AdminDashboard() {
     let isMounted = true;
     async function fetchDashboardData() {
       try {
-        const [galleryRes, bookingsRes, packagesRes, messagesRes] = await Promise.allSettled([
+        const [galleryRes, bookingsRes, packagesRes, messagesRes, usersRes] = await Promise.allSettled([
           fetch('/api/gallery/count'),
           fetch('/api/bookings'),
           fetch('/api/packages'),
           fetch('/api/messages'),
+          fetch('/api/auth/users'),
         ]);
 
         if (isMounted && galleryRes.status === 'fulfilled' && galleryRes.value.ok) {
@@ -58,6 +60,13 @@ export default function AdminDashboard() {
           const mData = await messagesRes.value.json();
           if (Array.isArray(mData)) {
             setUnreadMessagesCount(mData.filter((m) => !m.read).length);
+          }
+        }
+
+        if (isMounted && usersRes.status === 'fulfilled' && usersRes.value.ok) {
+          const uData = await usersRes.value.json();
+          if (Array.isArray(uData)) {
+            setUsersCount(uData.length);
           }
         }
       } catch (err) {
@@ -106,6 +115,14 @@ export default function AdminDashboard() {
       icon: <FiMail className="w-4 h-4 text-amber-700" />,
       href: '/admin/messages',
     },
+    {
+      label: 'Registered Users',
+      value: loading ? '...' : String(usersCount ?? 0),
+      change: loading ? 'Syncing' : 'Live',
+      up: true,
+      icon: <FiUsers className="w-4 h-4 text-emerald-700" />,
+      href: '/admin/users',
+    },
   ];
 
   return (
@@ -117,7 +134,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Stat cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
         {stats.map((s) => {
           const CardTag = s.href ? 'a' : 'div';
           return (

@@ -145,5 +145,15 @@ router.get('/admin/me', async (req, res) => {
     }
 });
 
+// 5. GET ALL REGISTERED USERS (Admin)
+router.get('/users', async (req, res) => {
+    try {
+        const users = await User.find().select('-password').sort({ createdAt: -1 });
+        res.json(users);
+    } catch (err) {
+        res.status(500).json({ error: 'Failed to fetch registered users' });
+    }
+});
+
 module.exports = router;
 
