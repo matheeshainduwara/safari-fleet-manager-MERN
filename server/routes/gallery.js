@@ -42,24 +42,20 @@ router.get('/count', async (req, res) => {
   }
 });
 
-// GET /api/gallery/hero — fetch 3 featured hero slideshow images
+// GET /api/gallery/hero — fetch all featured hero slideshow images
 router.get('/hero', async (req, res) => {
   try {
-    let heroImages = await Gallery.find({ featuredInHero: true }).sort({ updatedAt: -1 }).limit(3);
+    let heroImages = await Gallery.find({ featuredInHero: true }).sort({ updatedAt: -1 });
 
-    // If fewer than 3 are explicitly marked, backfill with latest images
-    if (heroImages.length < 3) {
-      const existingIds = heroImages.map((img) => img._id);
-      const extraImages = await Gallery.find({ _id: { $nin: existingIds } })
-        .sort({ createdAt: -1 })
-        .limit(3 - heroImages.length);
-      heroImages = [...heroImages, ...extraImages];
+    // If none are explicitly marked, fall back to latest 3 images
+    if (heroImages.length === 0) {
+      heroImages = await Gallery.find().sort({ createdAt: -1 }).limit(3);
     }
 
     // If DB is completely empty, insert initial sample images
     if (heroImages.length === 0) {
       await Gallery.insertMany(initialSampleImages);
-      heroImages = await Gallery.find({ featuredInHero: true }).limit(3);
+      heroImages = await Gallery.find().sort({ createdAt: -1 }).limit(3);
     }
 
     res.json(heroImages);
@@ -68,7 +64,7 @@ router.get('/hero', async (req, res) => {
   }
 });
 
-// PATCH /api/gallery/:id/toggle-hero — toggle hero selection (max 3 allowed)
+// PATCH /api/gallery/:id/toggle-hero — toggle hero selection (unlimited)
 router.patch('/:id/toggle-hero', async (req, res) => {
   try {
     const image = await Gallery.findById(req.params.id);
@@ -76,18 +72,7 @@ router.patch('/:id/toggle-hero', async (req, res) => {
       return res.status(404).json({ error: 'Image not found' });
     }
 
-    const willBeFeatured = !image.featuredInHero;
-
-    if (willBeFeatured) {
-      const currentHeroCount = await Gallery.countDocuments({ featuredInHero: true });
-      if (currentHeroCount >= 3) {
-        return res.status(400).json({
-          error: 'Maximum 3 photos can be selected for the Hero slideshow. Please uncheck one first.',
-        });
-      }
-    }
-
-    image.featuredInHero = willBeFeatured;
+    image.featuredInHero = !image.featuredInHero;
     await image.save();
 
     res.json(image);

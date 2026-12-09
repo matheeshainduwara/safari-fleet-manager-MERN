@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { FiCalendar, FiClock, FiCompass } from 'react-icons/fi';
 
 const STATUS_COLORS = {
   Confirmed: 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -82,7 +83,8 @@ export default function AdminBookings() {
         <div className="flex flex-wrap items-center gap-3">
           {/* Date Selection Dropdown */}
           <div className="flex items-center gap-2 bg-white border border-emerald-200 rounded-xl px-3 py-1.5 shadow-sm">
-            <span className="text-xs text-[#4a7a4a] font-medium whitespace-nowrap">📅 Safari Date:</span>
+            <FiCalendar className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+            <span className="text-xs text-[#4a7a4a] font-medium whitespace-nowrap">Safari Date:</span>
             <select
               id="admin-date-dropdown"
               value={selectedDate}
@@ -155,7 +157,7 @@ export default function AdminBookings() {
                   </td>
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-2">
-                      <span className="text-base">🚙</span>
+                      <FiCompass className="w-4 h-4 text-emerald-700 shrink-0" />
                       <div>
                         <p className="font-medium text-emerald-700 text-xs">{b.package || b.jeep}</p>
                         {b.totalAmount > 0 && (
@@ -165,8 +167,14 @@ export default function AdminBookings() {
                     </div>
                   </td>
                   <td className="px-5 py-4 whitespace-nowrap">
-                    <p className="text-[#0d2b0d] font-medium text-xs">📅 {b.date}</p>
-                    <p className="text-[11px] text-[#4a7a4a] mt-0.5">⏰ {b.timeSlot}</p>
+                    <p className="text-[#0d2b0d] font-medium text-xs flex items-center gap-1.5">
+                      <FiCalendar className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                      <span>{b.date}</span>
+                    </p>
+                    <p className="text-[11px] text-[#4a7a4a] mt-0.5 flex items-center gap-1.5">
+                      <FiClock className="w-3 h-3 text-[#6b9e6b] shrink-0" />
+                      <span>{b.timeSlot}</span>
+                    </p>
                   </td>
                   <td className="px-5 py-4 text-[#0d2b0d] text-center font-medium">
                     {b.guests}
@@ -223,15 +231,24 @@ export default function AdminBookings() {
               <div className="grid grid-cols-2 gap-3 bg-[#f0faf0] border border-emerald-200/70 p-4 rounded-2xl">
                 <div>
                   <span className="text-xs text-[#4a7a4a] block">Safari Date</span>
-                  <strong className="text-[#0d2b0d]">📅 {selectedBooking.date}</strong>
+                  <strong className="text-[#0d2b0d] inline-flex items-center gap-1.5 mt-0.5">
+                    <FiCalendar className="w-3.5 h-3.5 text-emerald-700" />
+                    <span>{selectedBooking.date}</span>
+                  </strong>
                 </div>
                 <div>
                   <span className="text-xs text-[#4a7a4a] block">Session</span>
-                  <strong className="text-[#0d2b0d]">⏰ {selectedBooking.timeSlot}</strong>
+                  <strong className="text-[#0d2b0d] inline-flex items-center gap-1.5 mt-0.5">
+                    <FiClock className="w-3.5 h-3.5 text-emerald-700" />
+                    <span>{selectedBooking.timeSlot}</span>
+                  </strong>
                 </div>
                 <div className="pt-2 border-t border-emerald-200/70">
                   <span className="text-xs text-[#4a7a4a] block">Selected Package</span>
-                  <strong className="text-emerald-700">🚙 {selectedBooking.package || selectedBooking.jeep}</strong>
+                  <strong className="text-emerald-700 inline-flex items-center gap-1.5 mt-0.5">
+                    <FiCompass className="w-3.5 h-3.5 text-emerald-700" />
+                    <span>{selectedBooking.package || selectedBooking.jeep}</span>
+                  </strong>
                 </div>
                 <div className="pt-2 border-t border-emerald-200/70">
                   <span className="text-xs text-[#4a7a4a] block">Total Amount</span>

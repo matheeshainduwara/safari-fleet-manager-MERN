@@ -31,19 +31,7 @@ export default function Hero() {
           }));
 
           if (mapped.length > 0) {
-            if (mapped.length >= 3 || !Array.isArray(DEFAULT_SLIDES) || DEFAULT_SLIDES.length === 0) {
-              setSlides(mapped.slice(0, 3));
-            } else {
-              // Pad with defaults if fewer than 3 photos selected
-              const padded = [...mapped];
-              for (const def of DEFAULT_SLIDES) {
-                if (padded.length >= 3) break;
-                if (!padded.some((p) => p.src === def.src)) {
-                  padded.push(def);
-                }
-              }
-              setSlides(padded);
-            }
+            setSlides(mapped);
           }
         }
       } catch (err) {

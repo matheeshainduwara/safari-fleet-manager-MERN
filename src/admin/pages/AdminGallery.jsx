@@ -301,16 +301,16 @@ export default function AdminGallery() {
               <span>Homepage Hero Slideshow</span>
               <span
                 className={`text-[11px] font-mono px-2 py-0.5 rounded-full border ${
-                  heroCount === 3
+                  heroCount > 0
                     ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                     : 'bg-amber-50 text-amber-700 border-amber-200'
                 }`}
               >
-                {heroCount} / 3 selected
+                {heroCount} selected
               </span>
             </p>
             <p className="text-[11px] text-[#4a7a4a] mt-0.5">
-              Click the checkmark button on any photo to toggle it for the homepage 3-card slideshow (maximum 3 photos).
+              Click the checkmark button on any photo to feature it in the homepage Hero slideshow.
             </p>
           </div>
         </div>
