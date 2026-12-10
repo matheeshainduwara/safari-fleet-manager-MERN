@@ -53,7 +53,7 @@ export default function Navbar() {
               className="w-12 h-12 rounded-full object-cover shadow-[0_0_15px_rgba(52,211,153,0.45)] group-hover:scale-105 transition-transform duration-300"
             />
             <div className="transition-all duration-300">
-              <span className={`font-bold text-base sm:text-lg tracking-wide transition-colors duration-300 whitespace-nowrap ${isDark ? 'text-white' : scrolled ? 'text-emerald-900' : 'text-emerald-900'}`} style={{ fontFamily: 'Playfair Display, serif' }}>360&apos; Safari Jeep Service</span>
+              <span className={`font-bold text-base sm:text-lg tracking-wide transition-colors duration-300 whitespace-nowrap ${isDark ? 'text-white' : scrolled ? 'text-emerald-900' : 'text-emerald-900'}`} style={{ fontFamily: 'Playfair Display, serif' }}>Yala WildTrail Safaris</span>
             </div>
           </a>
 

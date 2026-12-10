@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -16,6 +16,14 @@ import {
 export default function AdminLogin({ onLoginSuccess }) {
   const { login } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = 'Admin - Yala WildTrail Safaris';
+    return () => {
+      document.title = prevTitle;
+    };
+  }, []);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -76,7 +84,7 @@ export default function AdminLogin({ onLoginSuccess }) {
 
 
   return (
-    <div className="min-h-[100dvh] w-full max-w-[100vw] bg-[#f0faf0] text-[#0d2b0d] flex flex-col justify-between items-center py-2 sm:py-5 px-3 sm:px-4 relative overflow-x-hidden overflow-y-auto no-scrollbar font-sans selection:bg-emerald-600 selection:text-white">
+    <div className="admin-panel min-h-[100dvh] w-full max-w-[100vw] bg-[#f0faf0] text-[#0d2b0d] flex flex-col justify-between items-center py-2 sm:py-5 px-3 sm:px-4 relative overflow-x-hidden overflow-y-auto no-scrollbar font-sans selection:bg-emerald-600 selection:text-white">
       {/* Background Ambient Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-[-10%] left-[-5%] w-[450px] h-[450px] rounded-full bg-emerald-400/15 blur-[140px]" />
@@ -243,7 +251,7 @@ export default function AdminLogin({ onLoginSuccess }) {
 
       {/* Bottom Footer Notice */}
       <div className="text-center text-[10px] sm:text-[11px] text-[#4a7a4a] z-10 shrink-0 py-1">
-        &copy; {new Date().getFullYear()} 360&apos; Safari Jeep Service - Yala
+        &copy; {new Date().getFullYear()} Yala WildTrail Safaris
       </div>
     </div>
   );

@@ -191,7 +191,7 @@ export default function Hero() {
             {/* Badge */}
             <div className={`inline-flex items-center gap-2 self-center lg:self-start px-3.5 py-1.5 rounded-full backdrop-blur-md mb-3.5 sm:mb-5 shadow-sm transition-all ${isDark ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-300' : 'bg-emerald-100 border border-emerald-300/80 text-emerald-900'}`}>
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-              <span className="text-[11px] sm:text-xs font-bold tracking-widest uppercase">360&apos; Safari Jeep Service · Yala</span>
+              <span className="text-[11px] sm:text-xs font-bold tracking-widest uppercase">Yala WildTrail Safaris · Sri Lanka</span>
             </div>
 
             <h1 className={`text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-black tracking-tight leading-[1.08] mb-3.5 sm:mb-5 drop-shadow-sm ${isDark ? 'text-white' : 'text-[#0a230a]'}`}>

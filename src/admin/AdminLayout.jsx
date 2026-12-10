@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import AdminLogin from './AdminLogin';
@@ -72,6 +72,14 @@ export default function AdminLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = 'Admin - Yala WildTrail Safaris';
+    return () => {
+      document.title = prevTitle;
+    };
+  }, []);
   const { user, logout } = useAuth();
 
   const isAdmin =
@@ -87,7 +95,7 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="h-screen overflow-hidden bg-[#f0faf0] text-[#0d2b0d] flex font-sans relative">
+    <div className="admin-panel h-screen overflow-hidden bg-[#f0faf0] text-[#0d2b0d] flex font-sans relative">
 
       {/* Mobile Sidebar Backdrop */}
       {mobileOpen && (
@@ -108,7 +116,7 @@ export default function AdminLayout() {
           <img src="/images/logo.webp" alt="360' Safari Jeep Service - Yala Logo" className="w-11 h-11 rounded-full object-cover shrink-0 shadow-sm" />
           {!collapsed && (
             <div>
-              <p className="text-sm font-bold text-[#0d2b0d] tracking-wide" style={{ fontFamily: 'Playfair Display, serif' }}>Yala Safari</p>
+              <p className="text-sm font-bold text-[#0d2b0d] tracking-wide" style={{ fontFamily: 'Playfair Display, serif' }}>Yala WildTrail Safaris</p>
               <p className="text-[10px] text-emerald-700 tracking-widest uppercase font-semibold">Admin Panel</p>
             </div>
           )}

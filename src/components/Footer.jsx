@@ -20,10 +20,10 @@ export default function Footer() {
           <img src="/images/logo.webp" alt="360' Safari Jeep Service - Yala Logo" className="w-12 h-12 rounded-full object-cover shadow-sm" />
           <div>
             <span className="font-bold text-base tracking-wide block" style={{ fontFamily: 'Playfair Display, serif' }}>
-              360&apos; Safari Jeep Service - Yala
+              Yala WildTrail Safaris
             </span>
             <span className={`text-[11px] font-light ${isDark ? 'text-neutral-400' : 'text-[#4a7a4a]'}`}>
-              © {currentYear} 360&apos; Safari Jeep Service - Yala · Tissamaharama, Sri Lanka · All rights reserved.
+              © {currentYear} Yala WildTrail Safaris · Tissamaharama, Sri Lanka · All rights reserved.
             </span>
           </div>
         </div>
