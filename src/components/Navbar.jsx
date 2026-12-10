@@ -50,8 +50,8 @@ export default function Navbar() {
           : 'py-6'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-center">
-        <div className={`flex items-center justify-between w-full transition-all duration-500 ${scrolled ? 'px-0 py-0' : 'max-w-5xl px-2 py-2'}`}>
+      <div className="w-full px-4 sm:px-8 lg:px-12 flex justify-center">
+        <div className="flex items-center justify-between w-full transition-all duration-500">
 
           {/* Logo */}
           <a href="#home" onClick={(e) => { e.preventDefault(); handleNavClick('#home'); }} className="flex items-center gap-3 group shrink-0">
@@ -66,7 +66,15 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-1">
+          <div
+            className={`hidden md:flex items-center gap-1 rounded-full transition-all duration-300 ${
+              scrolled
+                ? ''
+                : isDark
+                  ? 'bg-black/45 border border-white/15 backdrop-blur-md px-2 py-1 shadow-lg'
+                  : 'bg-white/75 border border-emerald-200/70 backdrop-blur-md px-2 py-1 shadow-sm'
+            }`}
+          >
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.replace('#', '');
               return (
