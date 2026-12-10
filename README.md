@@ -1,12 +1,10 @@
-# Yala WildTrail Safaris — MERN Management & Booking Portal
+# Yala WildTrail Safaris - MERN Management & Booking Portal
 
 A full-stack **MERN** (MongoDB, Express.js, React, Node.js) web application for **Yala WildTrail Safaris**, featuring a modern wildlife showcase, an interactive safari jeep reservation portal, and a complete admin management dashboard.
 
 ---
 
 ## Screenshots
-
-> Add your screenshots to a `screenshots/` folder in the project root with the filenames below (or update the paths).
 
 ### Public Website
 ![Hero & Wildlife Showcase](screenshots/hero.png)
@@ -31,6 +29,7 @@ A full-stack **MERN** (MongoDB, Express.js, React, Node.js) web application for 
 - **Light / Dark Theme:** Smooth theme switching with `localStorage` persistence.
 
 ### Admin Dashboard (`/admin`)
+- **Credentials:** Username: admin@yalasafari.lk | Password: admin123
 - **Live Overview:** Real-time counts for Bookings, Gallery Images, Jeep Packages, Unread Messages, and Registered Users.
 - **Bookings Management:** Filter by status or date, view full booking details, **Confirm** reservations, or **Reject** with a custom reason.
 - **Packages Management:** Add, edit, toggle active status, or delete safari packages synced with the booking form.
