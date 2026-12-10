@@ -52,14 +52,18 @@ router.post('/', async (req, res) => {
   }
 });
 
-// PATCH /api/bookings/:id/status — admin confirms or cancels
+// PATCH /api/bookings/:id/status — admin confirms or cancels (with optional rejectionReason)
 router.patch('/:id/status', async (req, res) => {
   try {
-    const { status } = req.body;
+    const { status, rejectionReason } = req.body;
     if (!['Pending', 'Confirmed', 'Cancelled'].includes(status)) {
       return res.status(400).json({ error: 'Invalid status' });
     }
-    const booking = await Booking.findByIdAndUpdate(req.params.id, { status }, { new: true });
+    const update = {
+      status,
+      rejectionReason: status === 'Cancelled' ? (rejectionReason || '').trim() : '',
+    };
+    const booking = await Booking.findByIdAndUpdate(req.params.id, update, { new: true });
     if (!booking) return res.status(404).json({ error: 'Booking not found' });
     res.json(booking);
   } catch (err) {

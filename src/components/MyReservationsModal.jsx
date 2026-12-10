@@ -156,6 +156,13 @@ export default function MyReservationsModal({ open, onClose }) {
                       <span>Pickup: {b.hotel}</span>
                     </p>
                   )}
+
+                  {b.status === 'Cancelled' && b.rejectionReason && (
+                    <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-xs text-red-400">
+                      <span className="font-semibold block mb-0.5">Rejection Reason:</span>
+                      <span>{b.rejectionReason}</span>
+                    </div>
+                  )}
                 </div>
               );
             })

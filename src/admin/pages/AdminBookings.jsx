@@ -13,6 +13,8 @@ export default function AdminBookings() {
   const [filter, setFilter] = useState('All');
   const [selectedDate, setSelectedDate] = useState('All');
   const [selectedBooking, setSelectedBooking] = useState(null);
+  const [rejectTarget, setRejectTarget] = useState(null);
+  const [rejectReason, setRejectReason] = useState('');
 
   useEffect(() => {
     fetch('/api/bookings')
@@ -35,6 +37,7 @@ export default function AdminBookings() {
               message: b.message,
               totalAmount: Number(b.totalAmount) || 0,
               status: b.status || 'Pending',
+              rejectionReason: b.rejectionReason || '',
             }))
           );
         }
@@ -43,19 +46,33 @@ export default function AdminBookings() {
       .finally(() => setLoading(false));
   }, []);
 
-  const handleStatusChange = async (id, newStatus, mongoId) => {
-    setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status: newStatus } : b)));
+  const handleStatusChange = async (id, newStatus, mongoId, rejectionReason = '') => {
+    setBookings((prev) =>
+      prev.map((b) =>
+        b.id === id
+          ? { ...b, status: newStatus, rejectionReason: newStatus === 'Cancelled' ? rejectionReason : '' }
+          : b
+      )
+    );
     if (mongoId) {
       try {
         await fetch(`/api/bookings/${mongoId}/status`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status: newStatus }),
+          body: JSON.stringify({ status: newStatus, rejectionReason }),
         });
       } catch (err) {
         console.error('Failed to update status on server:', err);
       }
     }
+  };
+
+  const handleRejectSubmit = async (e) => {
+    e.preventDefault();
+    if (!rejectTarget) return;
+    await handleStatusChange(rejectTarget.id, 'Cancelled', rejectTarget._id, rejectReason.trim());
+    setRejectTarget(null);
+    setRejectReason('');
   };
 
   // Extract all unique dates from bookings for date dropdown selection
@@ -194,6 +211,17 @@ export default function AdminBookings() {
                           Confirm
                         </button>
                       )}
+                      {b.status !== 'Cancelled' && (
+                        <button
+                          onClick={() => {
+                            setRejectTarget(b);
+                            setRejectReason('');
+                          }}
+                          className="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-medium transition-all"
+                        >
+                          Reject
+                        </button>
+                      )}
                       <button
                         onClick={() => setSelectedBooking(b)}
                         className="px-2.5 py-1 rounded-lg bg-[#f0faf0] hover:bg-emerald-100 border border-emerald-200 text-[#0d2b0d] text-xs font-medium transition-all"
@@ -283,6 +311,19 @@ export default function AdminBookings() {
               >
                 Close
               </button>
+              {selectedBooking.status !== 'Cancelled' && (
+                <button
+                  onClick={() => {
+                    const target = selectedBooking;
+                    setSelectedBooking(null);
+                    setRejectTarget(target);
+                    setRejectReason('');
+                  }}
+                  className="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-xs font-semibold text-red-700 transition-all"
+                >
+                  Reject
+                </button>
+              )}
               {selectedBooking.status !== 'Confirmed' && (
                 <button
                   onClick={() => {
@@ -295,6 +336,48 @@ export default function AdminBookings() {
                 </button>
               )}
             </div>
+          </div>
+        </div>
+      )}
+      {/* Reject Reason Modal */}
+      {rejectTarget && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setRejectTarget(null)}
+        >
+          <div
+            className="bg-white border border-emerald-200 rounded-2xl p-6 max-w-md w-full shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="text-lg font-bold text-[#0d2b0d] mb-1">Reject Reservation</h3>
+            <p className="text-xs text-[#4a7a4a] mb-4">
+              Provide a reason for rejecting <strong>{rejectTarget.name}</strong>&apos;s booking ({rejectTarget.date}).
+            </p>
+            <form onSubmit={handleRejectSubmit} className="space-y-4">
+              <textarea
+                required
+                rows={3}
+                value={rejectReason}
+                onChange={(e) => setRejectReason(e.target.value)}
+                placeholder="e.g. All jeeps are fully booked for this date..."
+                className="w-full bg-[#f0faf0]/70 border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-[#0d2b0d] placeholder-neutral-400 outline-none focus:border-emerald-500 resize-none"
+              />
+              <div className="flex justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setRejectTarget(null)}
+                  className="px-4 py-2 rounded-xl bg-[#f0faf0] hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold text-[#0d2b0d]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-xs font-semibold text-white"
+                >
+                  Reject Reservation
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
