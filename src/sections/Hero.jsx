@@ -3,9 +3,7 @@ import { useTheme } from '../context/ThemeContext';
 import { FiImage } from 'react-icons/fi';
 
 const DEFAULT_SLIDES = [
-  { src: '/images/gallery_1.jpg', label: 'Sri Lankan Leopard', sub: 'Yala Block 1' },
-  { src: '/images/gallery_2.jpg', label: 'Elephant Bathing', sub: 'Menik River, Yala' },
-  { src: '/images/gallery_3.jpg', label: 'Jeep Safari Encounter', sub: 'Yala National Park' },
+  { src: '/images/gallery_1.webp', label: 'Sri Lankan Leopard', sub: 'Yala Block 1' },
 ];
 
 export default function Hero() {
@@ -15,6 +13,12 @@ export default function Hero() {
   const [current, setCurrent] = useState(0);
   const [prevIdx, setPrevIdx] = useState(null);
   const [transitioning, setTransitioning] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   // Fetch dynamic hero slideshow photos from MongoDB
   useEffect(() => {
@@ -106,9 +110,8 @@ export default function Hero() {
 
         {/* Soft breathing accent pulse anchored to the left content zone */}
         <div
-          className={`absolute top-1/2 left-[6%] -translate-y-1/2 w-[460px] h-[460px] rounded-full blur-[130px] pointer-events-none transition-all duration-700 ${
-            isDark ? 'bg-emerald-500/15' : 'bg-emerald-400/10'
-          }`}
+          className={`absolute top-1/2 left-[6%] -translate-y-1/2 w-[460px] h-[460px] rounded-full blur-[130px] pointer-events-none transition-all duration-700 ${isDark ? 'bg-emerald-500/15' : 'bg-emerald-400/10'
+            }`}
           style={{
             animation: 'ambientPulse 8s ease-in-out infinite alternate',
           }}
@@ -116,9 +119,8 @@ export default function Hero() {
 
         {/* Tactile dot grid texture overlay fading left to right */}
         <div
-          className={`absolute inset-0 transition-opacity duration-500 ${
-            isDark ? 'opacity-[0.05]' : 'opacity-[0.04]'
-          }`}
+          className={`absolute inset-0 transition-opacity duration-500 ${isDark ? 'opacity-[0.05]' : 'opacity-[0.04]'
+            }`}
           style={{
             backgroundImage: isDark
               ? 'radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px)'
@@ -145,7 +147,7 @@ export default function Hero() {
                 style={{
                   opacity: i === current ? 1 : 0,
                   zIndex: i === current ? 2 : i === prevIdx ? 1 : 0,
-                  transform: i === current ? 'scale(1.02)' : 'scale(1)',
+                  transform: mounted && i === current ? 'scale(1.08)' : 'scale(1)',
                   filter: isDark ? 'brightness(0.96) contrast(1.04)' : 'brightness(1.01) contrast(1.02) saturate(1.03)',
                   transitionProperty: 'opacity, transform, filter',
                   transitionDuration: '1.2s, 8s, 0.5s',
