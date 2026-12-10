@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
-import { FiSun, FiMoon, FiUser, FiLogOut } from 'react-icons/fi';
+import { FiSun, FiMoon, FiUser, FiLogOut, FiCalendar } from 'react-icons/fi';
+import MyReservationsModal from './MyReservationsModal';
 
 const navLinks = [
   { label: 'Home', href: '#home' },
@@ -18,6 +19,7 @@ export default function Navbar() {
   const { isDark, toggle } = useTheme();
   const { user, isAuthenticated, logout, openAuthModal } = useAuth();
   const [userDropdown, setUserDropdown] = useState(false);
+  const [reservationsOpen, setReservationsOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,6 +43,7 @@ export default function Navbar() {
   };
 
   return (
+    <>
     <nav
       className={`fixed w-full top-0 z-50 transition-all duration-500 ease-out ${
         scrolled
@@ -155,6 +158,18 @@ export default function Navbar() {
                       <p className="text-xs font-bold truncate">{user?.name}</p>
                       <p className="text-[10px] text-neutral-400 truncate">{user?.email}</p>
                     </div>
+                    <button
+                      onClick={() => {
+                        setReservationsOpen(true);
+                        setUserDropdown(false);
+                      }}
+                      className={`w-full mt-1 px-3 py-2 text-xs font-medium rounded-xl flex items-center gap-2 transition-colors ${
+                        isDark ? 'text-emerald-300 hover:bg-emerald-500/10' : 'text-emerald-800 hover:bg-emerald-50'
+                      }`}
+                    >
+                      <FiCalendar className="w-3.5 h-3.5" />
+                      My Reservations
+                    </button>
                     <button
                       onClick={() => {
                         logout();
@@ -276,5 +291,7 @@ export default function Navbar() {
         </div>
       </div>
     </nav>
+    <MyReservationsModal open={reservationsOpen} onClose={() => setReservationsOpen(false)} />
+    </>
   );
 }

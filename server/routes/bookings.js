@@ -2,6 +2,20 @@ const express = require('express');
 const router = express.Router();
 const Booking = require('../models/Booking');
 
+// GET /api/bookings/user?email=... — customer fetches their own reservations
+router.get('/user', async (req, res) => {
+  try {
+    const email = (req.query.email || '').trim().toLowerCase();
+    if (!email) {
+      return res.status(400).json({ error: 'Email is required' });
+    }
+    const bookings = await Booking.find({ email }).sort({ createdAt: -1 });
+    res.json(bookings);
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch user bookings' });
+  }
+});
+
 // GET /api/bookings
 router.get('/', async (req, res) => {
   try {
