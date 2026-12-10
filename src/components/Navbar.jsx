@@ -20,6 +20,33 @@ export default function Navbar() {
   const { user, isAuthenticated, logout, openAuthModal } = useAuth();
   const [userDropdown, setUserDropdown] = useState(false);
   const [reservationsOpen, setReservationsOpen] = useState(false);
+  const [unreadUpdates, setUnreadUpdates] = useState(0);
+
+  useEffect(() => {
+    if (!user?.email) {
+      setUnreadUpdates(0);
+      return;
+    }
+    fetch(`/api/bookings/user?email=${encodeURIComponent(user.email)}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setUnreadUpdates(data.filter((b) => b.userNotified === false).length);
+        }
+      })
+      .catch(() => {});
+  }, [user?.email]);
+
+  const handleOpenReservations = () => {
+    setReservationsOpen(true);
+    setUserDropdown(false);
+    if (unreadUpdates > 0 && user?.email) {
+      setUnreadUpdates(0);
+      fetch(`/api/bookings/user/mark-read?email=${encodeURIComponent(user.email)}`, {
+        method: 'PATCH',
+      }).catch(() => {});
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -146,6 +173,9 @@ export default function Navbar() {
                       ? 'Admin'
                       : user?.name?.split(' ')[0]}
                   </span>
+                  {unreadUpdates > 0 && (
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0" title={`${unreadUpdates} reservation update(s)`} />
+                  )}
                 </button>
 
                 {userDropdown && (
@@ -159,16 +189,20 @@ export default function Navbar() {
                       <p className="text-[10px] text-neutral-400 truncate">{user?.email}</p>
                     </div>
                     <button
-                      onClick={() => {
-                        setReservationsOpen(true);
-                        setUserDropdown(false);
-                      }}
-                      className={`w-full mt-1 px-3 py-2 text-xs font-medium rounded-xl flex items-center gap-2 transition-colors ${
+                      onClick={handleOpenReservations}
+                      className={`w-full mt-1 px-3 py-2 text-xs font-medium rounded-xl flex items-center justify-between transition-colors ${
                         isDark ? 'text-emerald-300 hover:bg-emerald-500/10' : 'text-emerald-800 hover:bg-emerald-50'
                       }`}
                     >
-                      <FiCalendar className="w-3.5 h-3.5" />
-                      My Reservations
+                      <span className="flex items-center gap-2">
+                        <FiCalendar className="w-3.5 h-3.5" />
+                        My Reservations
+                      </span>
+                      {unreadUpdates > 0 && (
+                        <span className="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-500 text-white">
+                          {unreadUpdates}
+                        </span>
+                      )}
                     </button>
                     <button
                       onClick={() => {

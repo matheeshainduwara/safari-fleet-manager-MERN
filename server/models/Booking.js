@@ -14,6 +14,7 @@ const BookingSchema = new mongoose.Schema({
   totalAmount:     { type: Number, default: 0 },
   status:          { type: String, enum: ['Pending', 'Confirmed', 'Cancelled'], default: 'Pending' },
   rejectionReason: { type: String, default: '' },
+  userNotified:    { type: Boolean, default: true },
 }, { timestamps: true });
 
 module.exports = mongoose.model('Booking', BookingSchema);

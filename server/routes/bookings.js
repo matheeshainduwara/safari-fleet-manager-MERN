@@ -2,6 +2,20 @@ const express = require('express');
 const router = express.Router();
 const Booking = require('../models/Booking');
 
+// PATCH /api/bookings/user/mark-read?email=... — mark user's booking updates as read
+router.patch('/user/mark-read', async (req, res) => {
+  try {
+    const email = (req.query.email || '').trim().toLowerCase();
+    if (!email) {
+      return res.status(400).json({ error: 'Email is required' });
+    }
+    await Booking.updateMany({ email, userNotified: false }, { userNotified: true });
+    res.json({ message: 'Marked as read' });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to mark notifications as read' });
+  }
+});
+
 // GET /api/bookings/user?email=... — customer fetches their own reservations
 router.get('/user', async (req, res) => {
   try {
@@ -13,6 +27,20 @@ router.get('/user', async (req, res) => {
     res.json(bookings);
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch user bookings' });
+  }
+});
+
+// PATCH /api/bookings/user/mark-read?email=... — mark user's booking updates as read
+router.patch('/user/mark-read', async (req, res) => {
+  try {
+    const email = (req.query.email || '').trim().toLowerCase();
+    if (!email) {
+      return res.status(400).json({ error: 'Email is required' });
+    }
+    await Booking.updateMany({ email, userNotified: false }, { userNotified: true });
+    res.json({ message: 'Marked as read' });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to mark notifications as read' });
   }
 });
 
@@ -62,6 +90,7 @@ router.patch('/:id/status', async (req, res) => {
     const update = {
       status,
       rejectionReason: status === 'Cancelled' ? (rejectionReason || '').trim() : '',
+      userNotified: status === 'Pending' ? true : false,
     };
     const booking = await Booking.findByIdAndUpdate(req.params.id, update, { new: true });
     if (!booking) return res.status(404).json({ error: 'Booking not found' });
