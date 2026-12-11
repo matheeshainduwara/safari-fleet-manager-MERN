@@ -172,7 +172,7 @@ export default function AdminLogin({ onLoginSuccess }) {
                     setEmail(e.target.value);
                     setError('');
                   }}
-                  placeholder="admin@yalasafari.lk"
+                  placeholder="someone@gmail.com"
                   autoComplete="email"
                   className="w-full pl-9 pr-3 py-2 sm:py-2.5 bg-[#f0faf0]/70 border border-emerald-300/60 rounded-lg text-xs sm:text-sm text-[#0d2b0d] placeholder-neutral-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                   required
